@@ -1,0 +1,44 @@
+# FlowCheck engine server: one service running the API + worker in a
+# single process, with the persistent store on a named volume.
+# No separate database or queue service is used or claimed; the file
+# store is single-process, so do not scale this service to replicas
+# sharing one store file.
+name: flowcheck-engine
+
+services:
+  engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: flowcheck/engine:0.8.0
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      FC_ENGINE_HOST: 0.0.0.0
+      FC_ENGINE_PORT: "8080"
+      FC_ENGINE_STORE: /data/engine-store.json
+      FC_CONNECTOR_MODE: mock
+      # Required: the server binds 0.0.0.0 in the container and fails
+      # closed without a token.
+      FC_ENGINE_TOKEN: ${FC_ENGINE_TOKEN:?set FC_ENGINE_TOKEN in .env (openssl rand -hex 32)}
+      # Optional per-workspace customer keys (JSON array) and vault key.
+      FC_ENGINE_API_KEYS: ${FC_ENGINE_API_KEYS:-}
+      FC_ENCRYPTION_KEY: ${FC_ENCRYPTION_KEY:-}
+      FC_ENGINE_RATE_LIMIT_CLIENT_PER_MINUTE: ${FC_ENGINE_RATE_LIMIT_CLIENT_PER_MINUTE:-600}
+      FC_ENGINE_RATE_LIMIT_TENANT_PER_MINUTE: ${FC_ENGINE_RATE_LIMIT_TENANT_PER_MINUTE:-600}
+    ports:
+      - "127.0.0.1:${FC_HOST_PORT:-8080}:8080"
+    volumes:
+      - engine-data:/data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "bun", "-e", "const r = await fetch('http://127.0.0.1:8080/health/live'); if (!r.ok) process.exit(1);"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  engine-data:

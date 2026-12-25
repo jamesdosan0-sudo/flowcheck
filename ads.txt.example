@@ -1,0 +1,9 @@
+# TEMPLATE ONLY - do not publish this file as ads.txt.
+# FlowCheck generates /ads.txt automatically once ADSENSE_PUBLISHER_ID
+# is set to the owner's real AdSense publisher ID after the domain is
+# live and AdSense is approved. Until then /ads.txt returns 404.
+# Never publish a placeholder ID or another publisher's ID.
+#
+# The generated line will look like:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# (with the owner's real pub- number in place of the X run)

@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "rootDir": "..",
+    "tsBuildInfoFile": "./.tsbuildinfo.production",
+    "types": [
+      "bun-types"
+    ]
+  },
+  "extends": "../tsconfig.base.json",
+  "include": [
+    "../api/**/*",
+    "../middleware.ts",
+    "lib/**/*",
+    "scripts/**/*",
+    "../server/src/ownGenerated.ts",
+    "../server/src/ownLibrary.ts",
+    "../server/src/ownFix.ts",
+    "../server/src/flopFix.ts",
+    "../server/src/agentChoice.ts",
+    "../server/src/runner.ts",
+    "../server/src/engineAdapter.ts",
+    "../server/src/vault.ts",
+    "../server/src/integrations.ts"
+  ]
+}

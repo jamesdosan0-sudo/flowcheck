@@ -1,0 +1,19 @@
+{
+  "description": "FlowCheck workflow engine v0.8.0: canonical blueprint compiler, optional server-side Gemini helper with rules fallback, tenant-isolated API keys and roles, rate limits, queue, steps, persistent outbox and due delays, mock connectors by default, real integration connectors, encrypted credential vault, SSRF defence, HTTP server. No live accounts connected.",
+  "devDependencies": {
+    "@types/bun": "1.4.2",
+    "typescript": "5.6.3"
+  },
+  "name": "flowcheck-engine",
+  "private": true,
+  "scripts": {
+    "start": "bun src/engineServer.ts",
+    "test": "bun tests/runner-mvp.ts && bun tests/engine-adapter.ts && bun tests/engine-bugs.ts && bun tests/engine-saas.ts && bun tests/gemini-ai.ts",
+    "test:all": "bun tests/runner-mvp.ts && bun tests/engine-adapter.ts && bun tests/engine-bugs.ts && bun tests/engine-saas.ts && bun tests/gemini-ai.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "backup": "bun scripts/backup.ts",
+    "restore": "bun scripts/restore.ts"
+  },
+  "type": "module",
+  "version": "0.8.0"
+}
