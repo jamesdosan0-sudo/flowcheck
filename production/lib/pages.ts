@@ -150,7 +150,7 @@ nav{display:flex;flex-wrap:wrap;gap:4px}nav a,footer a{display:inline-flex;align
 <body><nav><a href="/">FlowCheck</a><a href="/workflows">Workflows</a><a href="/agents">AI Agents</a><a href="/builder">Create free</a><a href="/pricing">Why free?</a><a href="/help">Help</a></nav>
 <main>${body}</main>
 <footer><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">No payments</a><a href="/acceptable-use">Acceptable use</a><a href="/support">Support</a>
-<p>FlowCheck own workflows: 20,000 normal, 10,000 premium, 100 flagship, 30,100 in total, each with its own agent blueprint. Free for everyone, no login, supported by labelled advertising. Support: ${support}.</p></footer>${adConsentScript()}
+<p>FlowCheck own workflows: 20,000 normal, 10,000 premium, 100 flagship, 30,100 in total, each with its own agent blueprint. Free for everyone, no login, supported by labelled advertising. Copyright © 2026 Abdul Wali Qureshi. All rights reserved. FlowCheck software is available for sale / commercial license; contact owner Abdul Wali Qureshi through <a href="/support">Support</a>. Support: ${support}.</p></footer>${adConsentScript()}
 </body></html>`;
 }
 
@@ -167,7 +167,7 @@ export function pricingPage(opts: SeoOpts = seoOpts()): string {
     offers: [{ "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD" }],
   };
   return shell("Why FlowCheck is free", "FlowCheck is free for everyone: no login, no subscription. All 30,100 workflows, 12 AI agents, builder, Fix Tools and LLM exports, supported by labelled advertising.", "/pricing", `
-<h1>Free for everyone. No login. No subscription.</h1>
+<h1>Free for everyone. No login. No subscription.</h1><div class="card"><strong>FlowCheck software is available for sale / commercial license.</strong> Contact owner Abdul Wali Qureshi through <a href="/support">Support</a>. The hosted website remains free to use for your own workflows; sale or commercial licensing is for the software itself and requires a paid written agreement.</div>
 <p>FlowCheck used to be planned as a paid product. That plan is gone. People can come, make workflows for free, download them and use every agent and tool without creating an account. The website is monetized with clearly labelled advertising instead of subscriptions.</p>
 <p>Every workflow is a FlowCheck original: 20,000 normal, 10,000 premium and 100 flagship hand-designed templates, each with its own agent blueprint, plus 12 AI agents, Fix Tools and the Setup Assistant. All of it is free in full.</p>
 <div class="card"><h2>Everything included, $0</h2><ul>
@@ -193,6 +193,7 @@ export function legalPage(kind: "terms" | "privacy" | "refund" | "acceptable-use
     terms: { title: "Terms of service", body: `
 <h1>Terms of service</h1><p>FlowCheck is free for everyone, with no login and no subscription. It provides original workflow blueprints, agent blueprints, a builder, Fix Tools and a step-by-step Setup Assistant. The Runner is local/mock tested and live running with real accounts is not tested yet; live runs require your own app accounts connected, sample-data testing, then activation by you. You are responsible for messages your connected accounts send.</p>
 <h2>Free, ad-supported</h2><p>All 30,100 workflows, all 12 agents, downloads, Fix Tools, the Setup Assistant and LLM exports are free. The site is supported by clearly labelled advertising. Fair-use rate limits protect the free service from abuse; there is no paid tier. Saved workflows live in your browser unless you export them; clearing browser data removes them. Message or AI usage from accounts you connect is billed by those providers.</p>
+<h2>Ownership and paid license</h2><p>FlowCheck code, content, design, workflow library and brand belong to Abdul Wali Qureshi. All rights reserved. Using this free hosted website lets you make and use your own workflows; it does not give you ownership of FlowCheck. Any company, industry, commercial, hosting, redistribution, resale or white-label use of the FlowCheck software requires a paid written license from Abdul Wali Qureshi first.</p>
 <h2>Your responsibilities</h2><p>Keep credentials and API keys out of blueprint files. Get consent before messaging customers and follow the <a href="/acceptable-use">acceptable use policy</a> and the rules of every app you connect. Review agent wording and facts before anything sends.</p>
 <h2>Availability and liability</h2><p>The service is provided as-is, free of charge. To the extent the law allows, liability is limited accordingly. Export your workflows regularly so you always hold your own copies.</p>
 <p>Questions: ${supportLine()}</p>` },

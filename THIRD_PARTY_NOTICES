@@ -1,0 +1,63 @@
+THIRD-PARTY NOTICES FOR FLOWCHECK
+
+FlowCheck is proprietary software owned by Abdul Wali Qureshi. See
+LICENSE. The third-party components below are not owned by Abdul Wali
+Qureshi and remain available under their own licenses. Nothing in this
+file grants rights in FlowCheck itself.
+
+Direct runtime dependencies declared in package.json:
+- @tanstack/react-query 5.100.10 - MIT License
+- @vercel/functions 2.2.13 - Apache License 2.0
+- drizzle-orm 0.45.2 - Apache License 2.0
+- react 19.2.5 - MIT License, Copyright (c) Meta Platforms, Inc. and affiliates
+- react-dom 19.2.5 - MIT License, Copyright (c) Meta Platforms, Inc. and affiliates
+- zod 4.4.3 - MIT License
+
+Direct development dependencies declared in package.json:
+- @types/bun 1.4.2 - MIT License
+- @types/react 19.2.14 - MIT License
+- @types/react-dom 19.2.3 - MIT License
+- bun-plugin-tailwind 0.1.2 - MIT License
+- tailwindcss 4.1.13 - MIT License, Copyright (c) Tailwind Labs, Inc.
+- tailwindcss-safe-area 1.3.0 - MIT License, Copyright (c) 2021 mvllow
+- typescript 5.6.3 - Apache License 2.0
+
+Transitive dependencies installed with the packages above retain their
+own copyright notices and license terms in their distributed package
+files. Do not remove those notices when redistributing a component
+under its own license.
+
+MIT LICENSE TERMS
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of the relevant third-party software and associated documentation
+files, to deal in that third-party software without restriction,
+including without limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of that
+third-party software, and to permit persons to whom it is furnished to
+do so, subject to including the copyright notice and this permission
+notice in all copies or substantial portions of that third-party
+software.
+
+THE THIRD-PARTY SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THAT THIRD-PARTY SOFTWARE OR THE USE OR OTHER DEALINGS IN IT.
+
+APACHE LICENSE 2.0 TERMS
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may
+not use the relevant third-party component except in compliance with
+the License. Unless required by applicable law or agreed to in
+writing, software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+express or implied. See the Apache License, Version 2.0 for the
+specific language governing permissions and limitations under the
+License: https://www.apache.org/licenses/LICENSE-2.0
+
+Trademarks, product names and company names belong to their respective
+owners and are used only to identify third-party components. No
+endorsement is implied.

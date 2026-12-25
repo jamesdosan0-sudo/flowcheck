@@ -1,5 +1,7 @@
 # FlowCheck — full product (v0.8.0)
 
+> **For sale / commercial license:** FlowCheck software is available for sale / commercial license. Contact owner Abdul Wali Qureshi through the Support page. The hosted website remains free to use for your own workflows; sale or commercial licensing is for the software itself and requires a paid written agreement.
+
 FlowCheck own product only, **Both integrated**: the blueprint library
 and the hosted automation engine share one account, workspace and
 My Flows. 30,100 original workflows, each with its own AI agent
@@ -174,3 +176,8 @@ real domain and AdSense account.
   Safari and real phones remain untested.
 - Generated workflows are structure-checked, not runtime tested with
   real accounts.
+
+
+## License and ownership
+
+Copyright © 2026 Abdul Wali Qureshi. All rights reserved. FlowCheck is proprietary software. Website visitors may use the free hosted service to make and use their own workflows, but that does not transfer ownership of FlowCheck code, content, design, library or brand. Any company, industry, commercial, hosting, redistribution, resale or white-label use requires a paid written license from Abdul Wali Qureshi first. See `LICENSE`. Third-party components remain under their own licenses; see `THIRD_PARTY_NOTICES`.

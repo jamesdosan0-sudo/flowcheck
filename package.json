@@ -30,5 +30,7 @@
     "typescript": "5.6.3"
   },
   "version": "0.8.0",
-  "description": "FlowCheck full product v0.7.0: Both integrated (own blueprint library + hosted automation engine, one workspace/My Flows), optional server-side Gemini AI helper with rules fallback, Easy + Advanced builder, tenant isolation/roles, durable dispatch queue, agents, Fix Tools, production layer (noindex, checkout held), standalone server, solid account self-service (profile, both-inbox email change, sessions, export, delete). Mock connectors by default."
+  "description": "FlowCheck full product v0.7.0: Both integrated (own blueprint library + hosted automation engine, one workspace/My Flows), optional server-side Gemini AI helper with rules fallback, Easy + Advanced builder, tenant isolation/roles, durable dispatch queue, agents, Fix Tools, production layer (noindex, checkout held), standalone server, solid account self-service (profile, both-inbox email change, sessions, export, delete). Mock connectors by default.",
+  "license": "UNLICENSED",
+  "author": "Abdul Wali Qureshi"
 }

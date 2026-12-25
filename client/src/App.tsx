@@ -182,6 +182,7 @@ export function App() {
             ))}
             <AdChoicesButton />
           </p>
+          <p className="mt-2">Copyright © 2026 Abdul Wali Qureshi. All rights reserved. Company, industry, commercial, hosting, redistribution or resale use of FlowCheck software requires a paid written license. FlowCheck software is available for sale / commercial license; contact owner Abdul Wali Qureshi through <button type="button" onClick={() => go("support")} className="font-semibold underline underline-offset-2">Support</button>.</p>
           <p className="mt-2">FlowCheck builds your workflow and tests it with pretend (mock) connections, and tells you plainly if a test breaks. Live running with real accounts is not tested yet: nothing sends for real until you connect your own accounts in production, pass a sample test and switch it on. Credentials never belong in a workflow file.</p>
           <p className="mt-2">Support: {home.data?.supportEmail
             ? <a className="font-semibold underline underline-offset-2" href={`mailto:${home.data.supportEmail}`}>{home.data.supportEmail}</a>
@@ -966,6 +967,7 @@ function FreePage({ go }: { go: (v: View) => void }) {
   return (
     <section className="pb-16 pt-6 sm:pt-10">
       <h2 className="text-[28px] font-extrabold leading-tight tracking-tight sm:text-3xl">Free for everyone. No login. No subscription.</h2>
+      <p className="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 leading-relaxed"><strong>FlowCheck software is available for sale / commercial license.</strong> Contact owner Abdul Wali Qureshi through <button type="button" onClick={() => go("support")} className="font-semibold underline underline-offset-2">Support</button>. The hosted website remains free to use for your own workflows.</p>
       <p className="mt-3 max-w-3xl leading-relaxed text-[var(--dim)]">
         FlowCheck used to be planned as a paid product. That plan is gone. People can come,
         make workflows for free, download them and use every agent and tool without creating
@@ -1013,6 +1015,7 @@ function LegalPage({ kind, goPricing, goHelp, supportEmail }: { kind: "terms" | 
       "All 30,100 workflows (20,000 normal, 10,000 premium, 100 flagship), all 12 AI agents, downloads, Fix Tools, the Setup Assistant and LLM exports are free. The site is supported by clearly labelled advertising. Fair-use rate limits protect the free service from abuse; there is no paid tier to upgrade to.",
       "Saved workflows live in your browser unless you export them. Clearing browser data removes them, so export anything important. Message or AI usage from accounts you connect is billed by those providers.",
       "Keep credentials and API keys out of blueprint files. Get consent before messaging customers and follow the acceptable use policy.",
+      "Ownership and paid license: FlowCheck code, content, design, workflow library and brand belong to Abdul Wali Qureshi. All rights reserved. Using this free hosted website lets you make and use your own workflows; it does not give you ownership of FlowCheck. Any company, industry, commercial, hosting, redistribution, resale or white-label use of the FlowCheck software requires a paid written license from Abdul Wali Qureshi first.",
     ] },
     privacy: { title: "Privacy policy", lines: [
       "No account is needed to use FlowCheck. Builder drafts, saved workflows, checklist state and your ad-consent choice are stored in your browser on your device. If you send a support ticket or join the optional updates list, we store the email and message you sent. Privacy-light usage counts use a random anonymous browser id and short labels only, never message content or credentials.",
