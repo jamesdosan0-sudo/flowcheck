@@ -1,13 +1,16 @@
 # FlowCheck — full product (v0.8.0)
 
-> **For sale / commercial license:** FlowCheck software is available for sale / commercial license. Contact owner Abdul Wali Qureshi through the Support page. The hosted website remains free to use for your own workflows; sale or commercial licensing is for the software itself and requires a paid written agreement.
+> **For sale / commercial license:** FlowCheck software is available for sale / commercial license. Contact owner Abdul Wali Qureshi through the Support page. 20,000 workflows are free to use for your own workflows and Premium is $20 (payment method coming shortly); sale or commercial licensing is for the software itself and requires a paid written agreement.
 
 FlowCheck own product only, **Both integrated**: the blueprint library
 and the hosted automation engine share one account, workspace and
 My Flows. 30,100 original workflows, each with its own AI agent
 blueprint, plus 12 original AI agents, a plain-English builder
 (Easy Mode by default, Advanced mode optional, mobile-first),
-Describe-to-Build, Fix Tools, a step-by-step Setup Assistant, and the
+Describe-to-Build, a visual canvas editor (drag nodes, draw lines,
+Yes/No condition branches, pan and zoom, Execute a pretend test run,
+phone list fallback, save to My Flows), Fix Tools, a step-by-step
+Setup Assistant, and the
 FlowCheck hosted engine (durable dispatch queue, approvals, persistent
 outbox, real due delays) with mock connectors by default. The optional
 Gemini AI helper (server-side only, opt-in, free-tier privacy warning,
@@ -32,6 +35,8 @@ banner; this section is the current truth. Owner: Abdul Wali Qureshi,
 sole owner (see `docs/OWNERSHIP.md`). Staging steps for everything
 that needs real accounts: `docs/staging-runbook.md`.
 
+![FlowCheck canvas editor: form submission, sheet check, Yes/No condition branches, Execute test run](docs/screenshots/canvas-editor.png)
+
 ## Exact counts
 - Normal generated workflows: 20,000
 - Premium generated workflows: 10,000 (deeper logic, data checks, agent
@@ -51,18 +56,13 @@ hand-made and not runtime tested. Agent blueprints are setup templates,
 not separately hosted running agents. Credentials and API keys never
 belong in a blueprint file.
 
-## Monetization: free, no login, ad-supported (25 Dec 2026)
+## Pricing: 20,000 free, Premium $20 (25 Dec 2026)
 
-FlowCheck is free for everyone. There is no login requirement, no
-subscription, no checkout and no paywall: all 30,100 workflows (20,000
-normal, 10,000 premium, 100 flagship) with full downloads and agent
-blueprints, all 12 AI agents, the Easy/Advanced builder, Fix Tools,
-the Setup Assistant and LLM exports are free in full for anonymous
-visitors. Saved flows live in the visitor's browser (My Flows) with
+20,000 standard workflows are free in full for anonymous visitors with no login, plus the Easy/Advanced builder, Fix Tools, Setup Assistant and LLM exports for free workflows. Premium is $20 and will unlock 10,000 premium workflows, 100 flagship templates and all 12 AI agents. Payment method coming shortly; no checkout is available yet and premium payloads are locked server-side. Saved flows live in the visitor's browser (My Flows) with
 export/import; an optional account remains hidden for workspace sync
 and running features only.
 
-Revenue is advertising. Clearly labelled ad slots (home, library,
+Revenue is Premium ($20, payment method coming shortly) plus advertising on the free tier. Clearly labelled ad slots (home, library,
 workflow, agents, help, blog/content) are built in and lazy-loaded;
 they show honest placeholders until the owner connects a real domain
 and an approved AdSense account, then set `ADSENSE_PUBLISHER_ID` and
@@ -70,14 +70,13 @@ slot IDs in the environment (see `.env.example`). `/ads.txt` is
 generated only from a real configured publisher ID and returns 404
 until then; no placeholder or third-party publisher ID is ever used
 (see `ads.txt.example`). Ad cookies load only after visitor consent
-(rejecting keeps everything free), and there are no ads inside the
+(rejecting cookies does not block the free tier), and there are no ads inside the
 builder canvas or disguised as downloads. Fair-use rate limits
 protect the free service from abuse; they are not a paywall.
 
 No domain is connected, indexing is off (noindex everywhere), no
 AdSense account is connected yet, and no live email account is wired.
-Legacy payment code is dormant and cannot be re-enabled by
-environment variables. Full pivot report: `docs/free-ads-dec25.md`.
+No checkout is available yet; premium payloads stay locked until payment is added. Full pivot report: `docs/free-ads-dec25.md`.
 
 ## What is inside
 - `client/src` mobile-first product UI: bottom navigation, home
@@ -95,8 +94,8 @@ environment variables. Full pivot report: `docs/free-ads-dec25.md`.
   `flopFix.tsx` updates list, activation checklist, sample-data test,
   saved workflows.
 - `server/src/actions.ts` own library search, recommendations, agents,
-  Fix Tools, updates list; every payload is full and free for
-  anonymous visitors, rate-limited against abuse only.
+  Fix Tools, updates list; free payloads are full for
+  anonymous visitors and Premium payloads stay locked until payment is added, rate-limited against abuse only.
 - `server/src/ownGenerated.ts` 30,000 generated blueprints with agents.
 - `server/src/ownLibrary.ts` 100 flagship templates and 12 agents.
 - Engine (v0.8.0): `server/src/runner.ts` (queue/steps/retry/approval/
@@ -118,10 +117,10 @@ environment variables. Full pivot report: `docs/free-ads-dec25.md`.
   (Neon/Postgres primary, Turso option) with transactional engine
   outbox, email abstraction, legal/free/SEO
   pages, migrations (apply ALL ELEVEN, 0001–0011, in exact order; 0008 fixes Postgres epoch-ms columns to BIGINT, 0009 adds subscription records, refund ledger and workflow triggers, 0010 adds account self-service display name + session IP, 0011 adds any-LLM API keys, provider settings and invocation log — skipping 0010/0011 breaks account settings and LLM keys), tests and deployment
-  runbook (`production/README.md`). Checkout permanently disabled (free/ad-supported); ads.txt
+  runbook (`production/README.md`). Premium checkout not live yet ($20, payment method coming shortly, no fake checkout); ads.txt
   generated from configured publisher ID only.
 - `standalone/` Bun + SQLite server (local/test only, not production;
-  free product, checkout refused, labelled ad slots). See
+  20,000 free workflows, Premium $20 with payment method coming shortly and no checkout yet, labelled ad slots). See
   `standalone/README.md`.
 - `docs/` QA reports, flop-fix plan, runner notes, `OWNERSHIP.md`
   (Abdul Wali Qureshi, sole owner), `staging-runbook.md` (external
@@ -155,8 +154,8 @@ real domain and AdSense account.
 ## Honest held limits
 - No domain, hosting deploy, indexing, AdSense account or real email
   sending is connected. Ad slots are placeholders until the owner
-  sets a real publisher/slot; checkout is permanently disabled and
-  legacy payment settings cannot re-enable it.
+  sets a real publisher/slot; Premium is $20 with payment method
+  coming shortly and no checkout is available yet.
 - Connectors run mock (pretend) by default. Real connector code
   ships and is unit-tested against a fake fetch, but no real
   WhatsApp, Gmail, Sheets, Calendar, Slack or Telegram account is connected
@@ -180,4 +179,7 @@ real domain and AdSense account.
 
 ## License and ownership
 
-Copyright © 2026 Abdul Wali Qureshi. All rights reserved. FlowCheck is proprietary software. Website visitors may use the free hosted service to make and use their own workflows, but that does not transfer ownership of FlowCheck code, content, design, library or brand. Any company, industry, commercial, hosting, redistribution, resale or white-label use requires a paid written license from Abdul Wali Qureshi first. See `LICENSE`. Third-party components remain under their own licenses; see `THIRD_PARTY_NOTICES`.
+Copyright © 2026 Abdul Wali Qureshi. All rights reserved. FlowCheck is proprietary software. Website visitors may use the free tier of the hosted service to make and use their own workflows, but that does not transfer ownership of FlowCheck code, content, design, library or brand. Any company, industry, commercial, hosting, redistribution, resale or white-label use requires a paid written license from Abdul Wali Qureshi first. See `LICENSE` and the general template at `docs/COMMERCIAL-LICENSE-TEMPLATE.md` (template only, not legal advice and not a license by itself). Third-party components remain under their own licenses; see `THIRD_PARTY_NOTICES`.
+
+
+If FlowCheck helps you, please star this repository on GitHub. ⭐
