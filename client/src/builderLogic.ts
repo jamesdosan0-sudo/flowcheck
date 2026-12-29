@@ -16,7 +16,8 @@ export type DraftAgent = {
   guardrails: string[]; escalation: string; setupSteps: string[];
   demo: { from: "Customer" | "Agent"; text: string }[];
 };
-export type BuilderDraft = { name: string; steps: BuilderStep[]; connections?: BuilderConnection[]; agent?: DraftAgent };
+export type NodePosition = { x: number; y: number };
+export type BuilderDraft = { name: string; steps: BuilderStep[]; connections?: BuilderConnection[]; layout?: Record<string, NodePosition>; agent?: DraftAgent };
 
 export const PALETTE: PaletteItem[] = [
   { kind: "manual", label: "Start when I press a button", plain: "You run it by hand. Best for your first test.", group: "Start (trigger)", isTrigger: true, fields: [] },
@@ -780,6 +781,7 @@ export function exportWorkflowJson(draft: BuilderDraft): string {
     name: draft.name.trim() || "My workflow",
     steps,
     connections,
+    ...(draft.layout && Object.keys(draft.layout).length ? { layout: draft.layout } : {}),
     ...(draft.agent ? { agent: draft.agent } : {}),
     setup: "Connect the accounts each step asks for, fill any empty fields, test with dummy data, then activate. Branch labels: true/false from a condition, approved/rejected from human approval, error only when a send fails.",
   }, null, 2);
@@ -815,7 +817,7 @@ function sanitizeAgent(raw: unknown): DraftAgent | undefined {
  *  dropped or capped, never trusted. */
 export function sanitizeDraft(raw: unknown): BuilderDraft | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
-  const d = raw as { name?: unknown; steps?: unknown; connections?: unknown; agent?: unknown };
+  const d = raw as { name?: unknown; steps?: unknown; connections?: unknown; layout?: unknown; agent?: unknown };
   if (!Array.isArray(d.steps)) return null;
   const steps: BuilderStep[] = [];
   const usedIds = new Set<string>();
@@ -863,11 +865,20 @@ export function sanitizeDraft(raw: unknown): BuilderDraft | null {
           ? [{ fromId, toId, branch: e.branch as Branch }] : [];
       })
     : [];
+  const layout: Record<string, NodePosition> = {};
+  if (d.layout && typeof d.layout === "object" && !Array.isArray(d.layout))
+    for (const [id, pos] of Object.entries(d.layout as Record<string, unknown>).slice(0, 200)) {
+      if (!usedIds.has(id) || !pos || typeof pos !== "object") continue;
+      const { x, y } = pos as { x?: unknown; y?: unknown };
+      if (typeof x === "number" && typeof y === "number" && Number.isFinite(x) && Number.isFinite(y))
+        layout[id] = { x: Math.max(-4000, Math.min(20000, Math.round(x))), y: Math.max(-4000, Math.min(20000, Math.round(y))) };
+    }
   const agent = sanitizeAgent(d.agent);
   return {
     name: typeof d.name === "string" && d.name.trim() ? d.name.slice(0, 200) : "My workflow",
     steps,
     ...(connections.length ? { connections } : {}),
+    ...(Object.keys(layout).length ? { layout } : {}),
     ...(agent ? { agent } : {}),
   };
 }

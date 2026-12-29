@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateActio
 import { copyText, downloadText } from "./clipboard";
 import { SampleTest, track } from "./flopFix";
 import { EasyBuilder } from "./easyBuilder";
+import { CanvasEditor } from "./canvas";
 import { AiPanel } from "./aiPanel";
 import { api } from "./api";
 import { FreeLlmCreatePanel, UseWithAnyLlmPanel, type LlmPackResult } from "./llmPanel";
@@ -112,7 +113,15 @@ export function WorkflowBuilder({ goFixTools, initialDraft, onInitialDraftConsum
       const value = typeof next === "function" ? (next as (d: BuilderDraft) => BuilderDraft)(prev) : next;
       const before = prev.steps.map((st) => st.id).join("|");
       const after = value.steps.map((st) => st.id).join("|");
-      return before !== after && value.connections ? { ...value, connections: undefined } : value;
+      if (before === after) return value;
+      // Canvas edits pass a fresh connections array: keep it, filtered
+      // to surviving steps. List edits keep the old behaviour of
+      // rebuilding branch paths from step order.
+      if (value.connections && value.connections !== prev.connections) {
+        const ids = new Set(value.steps.map((st) => st.id));
+        return { ...value, connections: value.connections.filter((c) => ids.has(c.fromId) && ids.has(c.toId)) };
+      }
+      return value.connections ? { ...value, connections: undefined } : value;
     });
   };
   /* Clear the handed-in draft once loaded, so leaving and returning to
@@ -144,14 +153,14 @@ export function WorkflowBuilder({ goFixTools, initialDraft, onInitialDraftConsum
   const [addOpen, setAddOpen] = useState(false);
   /* Easy Mode is the default for non-developers; Advanced mode keeps
      every original control. The choice is remembered on this device. */
-  const [mode, setMode] = useState<"easy" | "advanced">(() => {
-    try { return localStorage.getItem("flowcheck-builder-mode") === "advanced" ? "advanced" : "easy"; }
+  const [mode, setMode] = useState<"easy" | "canvas" | "advanced">(() => {
+    try { const m = localStorage.getItem("flowcheck-builder-mode"); return m === "advanced" || m === "canvas" ? m : "easy"; }
     catch { return "easy"; }
   });
-  const switchMode = (m: "easy" | "advanced") => {
+  const switchMode = (m: "easy" | "canvas" | "advanced") => {
     setMode(m);
     try { localStorage.setItem("flowcheck-builder-mode", m); } catch { /* private mode */ }
-    setToast(m === "easy" ? "Easy mode: answer simple questions, we build the steps." : "Advanced mode: every step and setting, full control.");
+    setToast(m === "easy" ? "Easy mode: answer simple questions, we build the steps." : m === "canvas" ? "Canvas mode: drag nodes, draw lines, Execute a pretend test run." : "Advanced mode: every step and setting, full control.");
   };
   const snapshot = () => setHistory((h) => [...h.slice(-29), structuredClone(draft)]);
   const undo = () => { const prev = history[history.length - 1]; if (!prev) return; setHistory((h) => h.slice(0, -1)); setDraft(prev); setEditingId(null); setToast("Undone. Your previous steps are back."); };
@@ -295,14 +304,20 @@ export function WorkflowBuilder({ goFixTools, initialDraft, onInitialDraftConsum
         <span className="rounded-md bg-[var(--teal)] px-2 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--on-teal)]">Free</span>
       </div>
       <p className="mt-3 max-w-2xl leading-relaxed text-[var(--dim)]">
-        {mode === "easy"
+        {mode === "canvas"
+          ? "See your workflow as nodes and lines. Drag nodes, connect Yes and No branches, and Execute a pretend test run. Honest limit: test runs use sample data; sending for real needs your own accounts connected in setup."
+          : mode === "easy"
           ? "Answer simple questions and we build the steps for you. No code and no technical words. Honest limit: this makes your plan; sending for real needs your own WhatsApp or email account connected in setup."
           : "Build it on your phone in plain English, one step at a time, and export your FlowCheck blueprint (JSON) free. Honest limit: this builder creates the blueprint and setup plan. Running it needs your app accounts (WhatsApp, email, sheets) connected during setup."}
       </p>
-      <div className="mt-4 grid max-w-xl grid-cols-2 gap-1.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1.5" role="group" aria-label="Builder mode">
+      <div className="mt-4 grid max-w-xl grid-cols-3 gap-1.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1.5" role="group" aria-label="Builder mode">
         <button type="button" aria-pressed={mode === "easy"} onClick={() => switchMode("easy")}
           className={`min-h-12 rounded-xl px-3 py-2.5 font-bold ${mode === "easy" ? "bg-[var(--teal)] text-[var(--on-teal)]" : ""}`}>
           Easy mode<span className="block text-xs font-semibold opacity-80">Recommended, no code</span>
+        </button>
+        <button type="button" aria-pressed={mode === "canvas"} onClick={() => switchMode("canvas")}
+          className={`min-h-12 rounded-xl px-3 py-2.5 font-bold ${mode === "canvas" ? "bg-[var(--teal)] text-[var(--on-teal)]" : ""}`}>
+          Canvas<span className="block text-xs font-semibold opacity-80">Drag nodes, draw lines</span>
         </button>
         <button type="button" aria-pressed={mode === "advanced"} onClick={() => switchMode("advanced")}
           className={`min-h-12 rounded-xl px-3 py-2.5 font-bold ${mode === "advanced" ? "bg-[var(--text)] text-[var(--bg)]" : ""}`}>
@@ -323,7 +338,10 @@ export function WorkflowBuilder({ goFixTools, initialDraft, onInitialDraftConsum
           source="import" workflowRef={`builder-${(draft.name || "my-workflow").toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} />
         <p className="mt-1.5 text-sm text-[var(--dim)]">Save this flow to My Flows on this device, no account needed, and test it with pretend (mock) connections. Live running with real accounts is not tested yet.</p>
       </div>
-      {mode === "easy" ? (
+      {mode === "canvas" ? (
+        <CanvasEditor draft={draft} setDraft={setDraft} snapshot={snapshot} undo={undo}
+          canUndo={history.length > 0} setToast={setToast} />
+      ) : mode === "easy" ? (
         <EasyBuilder
           draft={draft} setDraft={setDraft} replaceDraft={(d) => setDraft(d)}
           snapshot={snapshot} undo={undo} canUndo={history.length > 0} savedAt={savedAt}

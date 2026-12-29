@@ -12,7 +12,7 @@
    and indexing them all at once risks scaled thin content): flagship
    first, then premium by quality, then normal by quality. Only pages
    inside the current batch are indexable; the rest stay noindex,follow
-   but reachable. Every workflow page is free in full; the builder and
+   but reachable. Standard workflow pages are free in full; premium pages are locked teasers; the builder and
    library serve the complete blueprint and agent with no login. */
 
 import { generatedAt, generatedRankMeta, type GeneratedBlueprint } from "../../server/src/ownGenerated.js";
@@ -33,7 +33,7 @@ export const TOTAL_PAGES = 30100;
 /* Free-product copy: there is no checkout, plan or price anywhere.
  *  Ads are the only monetization, configured by environment. */
 export const freeCopy = (): string =>
-  "FlowCheck is free for everyone: no login, no subscription, no paywall. The site is supported by clearly labelled advertising.";
+  "20,000 standard workflows are free with no login. Premium is $20 for 10,000 premium workflows, 100 flagship templates and 12 agents; payment method coming shortly. The free site is supported by clearly labelled advertising.";
 /* Backwards-compatible aliases for older imports/tests. */
 export const checkoutCopy = freeCopy;
 export const checkoutJoinCopy = (): string =>
@@ -167,9 +167,9 @@ export function pricingPage(opts: SeoOpts = seoOpts()): string {
     offers: [{ "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD" }],
   };
   return shell("Why FlowCheck is free", "FlowCheck is free for everyone: no login, no subscription. All 30,100 workflows, 12 AI agents, builder, Fix Tools and LLM exports, supported by labelled advertising.", "/pricing", `
-<h1>Free for everyone. No login. No subscription.</h1><div class="card"><strong>FlowCheck software is available for sale / commercial license.</strong> Contact owner Abdul Wali Qureshi through <a href="/support">Support</a>. The hosted website remains free to use for your own workflows; sale or commercial licensing is for the software itself and requires a paid written agreement.</div>
+<h1>20,000 workflows free. Premium $20 coming shortly.</h1><div class="card"><strong>FlowCheck software is available for sale / commercial license.</strong> Contact owner Abdul Wali Qureshi through <a href="/support">Support</a>. The hosted website remains free to use for your own workflows; sale or commercial licensing is for the software itself and requires a paid written agreement.</div>
 <p>FlowCheck used to be planned as a paid product. That plan is gone. People can come, make workflows for free, download them and use every agent and tool without creating an account. The website is monetized with clearly labelled advertising instead of subscriptions.</p>
-<p>Every workflow is a FlowCheck original: 20,000 normal, 10,000 premium and 100 flagship hand-designed templates, each with its own agent blueprint, plus 12 AI agents, Fix Tools and the Setup Assistant. All of it is free in full.</p>
+<p>Every workflow is a FlowCheck original: 20,000 normal, 10,000 premium and 100 flagship hand-designed templates, each with its own agent blueprint, plus 12 AI agents, Fix Tools and the Setup Assistant. 20,000 standard workflows are free; premium, flagship and agents are $20 Premium, payment method coming shortly.</p>
 <div class="card"><h2>Everything included, $0</h2><ul>
 <li>All 30,100 workflows with full downloads and agent blueprints</li>
 <li>All 12 AI agents with guardrails, demos and Setup Assistant</li>
@@ -192,7 +192,7 @@ export function legalPage(kind: "terms" | "privacy" | "refund" | "acceptable-use
   const pages: Record<string, { title: string; body: string }> = {
     terms: { title: "Terms of service", body: `
 <h1>Terms of service</h1><p>FlowCheck is free for everyone, with no login and no subscription. It provides original workflow blueprints, agent blueprints, a builder, Fix Tools and a step-by-step Setup Assistant. The Runner is local/mock tested and live running with real accounts is not tested yet; live runs require your own app accounts connected, sample-data testing, then activation by you. You are responsible for messages your connected accounts send.</p>
-<h2>Free, ad-supported</h2><p>All 30,100 workflows, all 12 agents, downloads, Fix Tools, the Setup Assistant and LLM exports are free. The site is supported by clearly labelled advertising. Fair-use rate limits protect the free service from abuse; there is no paid tier. Saved workflows live in your browser unless you export them; clearing browser data removes them. Message or AI usage from accounts you connect is billed by those providers.</p>
+<h2>Pricing</h2><p>20,000 standard workflows are free with downloads, Fix Tools, the Setup Assistant and LLM exports for free workflows. Premium is $20 and will unlock 10,000 premium workflows, 100 flagship templates and all 12 agents when the payment method is added shortly; no checkout is available yet. The free site is supported by clearly labelled advertising. Fair-use rate limits protect the service from abuse. Saved workflows live in your browser unless you export them; clearing browser data removes them. Message or AI usage from accounts you connect is billed by those providers.</p>
 <h2>Ownership and paid license</h2><p>FlowCheck code, content, design, workflow library and brand belong to Abdul Wali Qureshi. All rights reserved. Using this free hosted website lets you make and use your own workflows; it does not give you ownership of FlowCheck. Any company, industry, commercial, hosting, redistribution, resale or white-label use of the FlowCheck software requires a paid written license from Abdul Wali Qureshi first.</p>
 <h2>Your responsibilities</h2><p>Keep credentials and API keys out of blueprint files. Get consent before messaging customers and follow the <a href="/acceptable-use">acceptable use policy</a> and the rules of every app you connect. Review agent wording and facts before anything sends.</p>
 <h2>Availability and liability</h2><p>The service is provided as-is, free of charge. To the extent the law allows, liability is limited accordingly. Export your workflows regularly so you always hold your own copies.</p>
@@ -204,7 +204,7 @@ export function legalPage(kind: "terms" | "privacy" | "refund" | "acceptable-use
 <h2>Optional AI helper</h2><p>The Gemini AI helper is off by default and server-side only. If you opt in, redacted text may be sent to Google's free-tier Gemini API, which may use free-tier content to improve its products and may be human-reviewed. Secrets are always removed and personal details removed by default.</p>
 <h2>Your rights</h2><p>Your local data is yours: export or delete saved workflows in My Flows, and clear browser storage to remove drafts and consent choices. For support tickets or updates-list rows, ask us: ${supportLine()}</p>` },
     refund: { title: "No payments", body: `
-<h1>No payments</h1><p>FlowCheck charges nothing: no subscription, no checkout, no card details, no paywall. There is nothing to buy and therefore nothing to refund or cancel. ${supportLine()}</p>
+<h1>No payments</h1><p>Premium is $20, but the payment method will be added shortly. No checkout is available yet, no card details are taken, and no payment can be made today, so there is nothing to refund or cancel yet. ${supportLine()}</p>
 <p>The site is supported by clearly labelled advertising. The only costs you may ever see are from providers you connect yourself, such as WhatsApp, email or your own LLM API key, billed by them directly.</p>
 <p>If any page ever asks you to pay for FlowCheck access, it is not us. Tell us through support so we can warn others.</p>` },
     "acceptable-use": { title: "Acceptable use", body: `
@@ -239,7 +239,7 @@ export function workflowsHub(opts: SeoOpts = seoOpts()): string {
   const hubs = INDUSTRIES.map((i) => `<li><a href="/industries/${slugify(i)}">${esc(i)} workflows</a></li>`).join("");
   return shell("Workflow library", "30,100 FlowCheck own workflows: 20,000 normal, 10,000 premium, 100 flagship, each with its own agent blueprint.", "/workflows", `
 <h1>Workflow library</h1>
-<p>30,100 FlowCheck own workflows, all free in full with no login: 20,000 normal, 10,000 premium and 100 flagship hand-designed templates. Every workflow includes its own agent blueprint, full download and its own page.</p>${adSlotHtml("library")}
+<p>30,100 FlowCheck own workflows: 20,000 standard free in full with no login, plus 10,000 premium and 100 flagship templates locked in Premium for $20. Payment method coming shortly; no checkout yet.</p>${adSlotHtml("library")}
 <h2>Industries</h2><ul>${hubs}</ul>
 <h2>Variations worth trying</h2>
 <p>Once the basic workflow runs cleanly for a week, variations earn their keep. Add a condition step so only high-value or urgent cases alert the team immediately while routine ones batch into a daily summary. Add a wait step with a stop condition so follow-ups only reach people who have not replied. Mirror the outcome into a second log for reporting, or route angry and refund-related replies to a named team member instead of the agent. Change one thing at a time and read the outcome log after each change; if replies or completions drop, revert that single change rather than rebuilding the flow. Premium blueprints already include the data check, agent decision, human approval and failure alert steps these variations build on.</p>
@@ -257,13 +257,13 @@ export function industryHub(slug: string, opts: SeoOpts = seoOpts()): string | n
   const jobs = flagships.map((t) => `<li><strong>${esc(t.label)}.</strong> ${esc(t.plain)} About ${t.minutes} minutes to set up, with ${esc(t.agent.name)} handling replies inside guardrails you approve.</li>`).join("");
   return shell(`${industry} workflows`, `FlowCheck own workflows for ${industry}, each with its own agent blueprint.`, `/industries/${slug}`, `
 <h1>${esc(industry)} workflows</h1>
-<p>FlowCheck own workflows for ${esc(industry)}: flagship hand-designed templates, premium blueprints with data checks, agent decision steps, human approval and failure alerts, and normal blueprints. Every tier is free in full with no login. Every workflow includes its own agent blueprint with a prompt summary, tools, memory fields, decision rules, approval points, guardrails, escalation path and setup checklist, so a ${esc(industry.toLowerCase())} team can connect its own accounts, test with dummy data and activate without building logic from scratch.</p>
+<p>FlowCheck own workflows for ${esc(industry)}: flagship hand-designed templates, premium blueprints with data checks, agent decision steps, human approval and failure alerts, and normal blueprints. Standard tier is free in full; premium and flagship are $20 Premium, payment method coming shortly. Every workflow includes its own agent blueprint with a prompt summary, tools, memory fields, decision rules, approval points, guardrails, escalation path and setup checklist, so a ${esc(industry.toLowerCase())} team can connect its own accounts, test with dummy data and activate without building logic from scratch.</p>
 <h2>Flagship jobs for ${esc(industry)}</h2><ul>${jobs}</ul>
 <h2>How to pick your first workflow</h2>
 <p>Start with the job your team repeats most often and dreads most: the reminder, the chase, the confirmation or the follow-up that slips when the day gets busy. One workflow, one business problem, one measurable outcome beats automating everything at once. Check the trigger first: if the job starts from a booking, a form, a payment or a schedule, the blueprint already names that trigger and the fields it needs. Then check the channel your customers actually answer on, because a perfect message on the wrong channel still gets ignored. Finally read the failure modes on the workflow page and test them before activation: missing data, opt-out, a simulated send failure and a customer who replies angry. The Setup Assistant turns each template into a guided checklist, and Pro includes it with every unlock.</p>
 ${agent ? `<h2>Agent for ${esc(industry)}</h2><p><a href="/agents/${agent.id}">${esc(agent.name)}</a>: ${esc(agent.problem)} It ${agent.does.map((d) => esc(d.toLowerCase())).join("; ")}. Channels: ${esc(agent.channels)}. Setup: ${esc(agent.setup.toLowerCase())}. Guardrail: ${esc(agent.guardrail)} Pro and Lifetime include one agent of your choice, so this agent can be your included agent while the workflow agents inside each blueprint stay part of their templates.</p>` : ""}
 ${adSlotHtml("blog")}<h2>Free for ${esc(industry)} teams</h2>
-<p>Everything is free: all 30,100 workflows with full downloads, all 12 agents, the builder, Fix Tools and the Setup Assistant, with no login and no subscription. The site is supported by clearly labelled advertising; see <a href="/pricing">why FlowCheck is free</a>.</p>
+<p>20,000 standard workflows are free with full downloads, plus the builder, Fix Tools and Setup Assistant, with no login. Premium is $20 for 10,000 premium workflows, 100 flagship templates and all 12 agents; payment method coming shortly. The free site is supported by clearly labelled advertising; see <a href="/pricing">pricing</a>.</p>
 <h2>Common ${esc(industry)} problems in the library</h2>
 <p>${rankedPages().filter((r) => r.industry === industry).slice(0, 6).map((r) => esc(r.title)).join("; ")}. Each of these has its own page with steps, fields, agent summary, setup checklist, failure modes and questions, and each stays reachable inside FlowCheck even before its indexing batch opens. Search the in-app library by problem, channel or business type to find the closest match, then open it in the builder and shape the wording to your team before connecting real accounts.</p>
 <h2>Questions from ${esc(industry)} teams</h2>
@@ -274,8 +274,8 @@ ${adSlotHtml("blog")}<h2>Free for ${esc(industry)} teams</h2>
 
 export function agentsHub(opts: SeoOpts = seoOpts()): string {
   const items = AGENTS.map((a) => `<li><a href="/agents/${a.id}">${esc(a.name)}</a> · ${esc(a.industry)} · ${esc(a.problem)}</li>`).join("");
-  return shell("AI agents", "12 original FlowCheck AI agents, all free in full with no login.", "/agents", `
-<h1>12 AI agents, all free</h1><p>All 12 agents are free in full with no login, including the Setup Assistant. Agent blueprints are setup templates for your own accounts, not hosted running agents.</p>${adSlotHtml("agents")}<ul>${items}</ul>`, true, undefined, opts);
+  return shell("AI agents", "12 original FlowCheck AI agents, Premium $20, payment method coming shortly.", "/agents", `
+<h1>12 AI agents, Premium $20</h1><p>All 12 agents are locked in Premium for $20. Payment method coming shortly; no checkout is available yet. The Setup Assistant remains free. Agent blueprints are setup templates for your own accounts, not hosted running agents.</p>${adSlotHtml("agents")}<ul>${items}</ul>`, true, undefined, opts);
 }
 
 export function agentPage(id: string, opts: SeoOpts = seoOpts()): string | null {
@@ -292,15 +292,15 @@ export function agentPage(id: string, opts: SeoOpts = seoOpts()): string | null 
 <p>${esc(a.guardrail)} Decision rules keep it narrow: start only on the workflow trigger, stop if the job is already handled or the customer opted out, and ask one short question when information is missing instead of guessing. Memory fields track the customer name, contact detail, last message time, outcome and do-not-contact flag so nobody is messaged twice. When the agent is unsure twice, or the case is sensitive, it hands over to a named team member with the conversation summary attached. Credentials and API keys stay in your connected accounts and never belong in a blueprint file.</p>
 <h2>Workflows that pair with this agent</h2>
 <ul>${flagships.map((t) => `<li><strong>${esc(t.label)}.</strong> ${esc(t.plain)}</li>`).join("")}</ul>
-<p>Every workflow in the library also carries its own agent blueprint. This agent is different: it is one of the 12 original FlowCheck agents, and all 12 are free in full with no login, including the Setup Assistant.</p>
+<p>Every workflow in the library also carries its own agent blueprint. This agent is different: it is one of the 12 original FlowCheck agents, and all 12 are locked in Premium for $20; payment method coming shortly. The Setup Assistant remains free.</p>
 <h2>A day with this agent</h2>
 <p>Morning starts with the outcome log: what arrived overnight, what the agent answered from approved facts, and what it escalated because the facts sheet had no safe answer. Your team works the escalations first, since those are the customers already waiting on a human. During the day the agent keeps first replies fast and consistent while staff handle judgement calls, refunds and anything sensitive. In the evening, check replies received, jobs completed and escalations raised against the week before activation. If the same unanswered question keeps escalating, add the answer to the facts sheet; that single habit improves the agent more than any prompt tweak. If replies feel robotic, shorten the approved wording before touching decision rules, and keep the guardrail exactly as strict as it started.</p>
 <h2>Questions</h2>
 <p><strong>Does FlowCheck host this agent?</strong><br />The agent step runs in the Runner with approval on sensitive replies. Live channels need your own accounts connected in production, and message or AI usage fees from your providers may apply.</p>
-<p><strong>Can I use more than one agent?</strong><br />Yes. All 12 agents are free; use as many as your business needs, with no account and nothing to unlock.</p>
+<p><strong>Can I use more than one agent?</strong><br />All 12 agents are part of Premium for $20. Payment method coming shortly; no checkout is available yet.</p>
 <p>Pair this agent with one flagship workflow first, prove it for two weeks, then widen. The related workflow pages above show steps, fields, failure modes and setup checklists for each job, and the in-app library searches all 30,100 own workflows by problem, industry and channel. Keep the facts sheet current as prices, hours and policies change, because the agent answers only from what you approved there.</p>
 <p><strong>Honest label:</strong> this is an agent setup blueprint, not a hosted running agent and not a hosted AI receptionist or phone service. You connect your own channels, numbers, calendar and facts sheet; sensitive cases go to a human.</p>
-<p>Free in full, like every FlowCheck agent. <a href="/pricing">Why is FlowCheck free?</a></p>
+<p>Free in full, like every FlowCheck agent. <a href="/pricing">Pricing: free standard, Premium $20</a></p>
 <p>Start with one agent and one repeated job, approve its facts and wording, test with dummy data, and read the outcome log daily during the first week before widening it to every customer.</p>${adSlotHtml("agents")}`, true, undefined, opts);
 }
 
@@ -359,7 +359,7 @@ export function pageRecord(slug: string): PageRecord | null {
       faq: [
         { q: `How long does ${flagship.label.toLowerCase()} take to set up?`, a: `About ${flagship.minutes} minutes with the Setup Assistant checklist, mostly connecting accounts and approving wording.` },
         { q: "Does FlowCheck run this workflow for me?", a: "No. FlowCheck gives you the blueprint and agent setup; you connect your own app accounts and activate it. Credentials never belong in a blueprint file." },
-        { q: "Is this template free?", a: "Yes. All 100 flagship templates, 10,000 premium workflows, 20,000 normal workflows, full downloads, all 12 agents, the Setup Assistant and Fix Tools are free with no login. The site is supported by clearly labelled advertising." },
+        { q: "Is this template free?", a: "20,000 standard workflows are free with no login. This premium/flagship content and all 12 agents are locked in Premium for $20; payment method coming shortly, no checkout yet." },
       ],
       related: relatedSlugs(slug, flagship.industry),
       agentTools: flagship.agent.tools, decisionRules: flagship.agent.decisionRules,
@@ -391,7 +391,7 @@ export function pageRecord(slug: string): PageRecord | null {
     faq: [
       { q: `Who is this ${g.business.toLowerCase()} workflow for?`, a: `A ${g.business.toLowerCase()} where ${g.problem} keeps slipping. It starts automatically, sends through your own accounts, and logs the outcome.` },
       { q: "Is this blueprint runtime tested?", a: "It is generated and structure checked, not runtime tested with real accounts. Test with dummy data and read every output before activating." },
-      { q: "Is this workflow free?", a: "Yes, free in full with no login, including the download and agent blueprint. FlowCheck is supported by clearly labelled advertising." },
+      { q: "Is this workflow free?", a: "Standard workflows are free in full with no login. Premium workflows are $20; payment method coming shortly." },
     ],
     related: relatedSlugs(slug, g.industry),
     agentTools: g.agent.tools, decisionRules: g.agent.decisionRules,
@@ -443,7 +443,7 @@ ${r.steps.map((st, i) => `<p>Step ${i + 1}, ${esc(st.name.toLowerCase())}: this 
 <h2>Questions</h2>
 ${r.faq.map((f) => `<p><strong>${esc(f.q)}</strong><br />${esc(f.a)}</p>`).join("")}
 ${related ? `<h2>Related workflows</h2><ul>${related}</ul>` : ""}
-<p>This workflow is free in full: open it in the <a href="/builder">builder</a>, download the blueprint from the <a href="/workflows">library</a>, or save it to My Flows on your device. No login, no subscription. <a href="/pricing">Why is FlowCheck free?</a></p>${adSlotHtml("workflow")}`, indexable, schema, opts);
+<p>Standard workflows are free in full; premium workflows are locked teasers until the $20 payment method is added shortly: open it in the <a href="/builder">builder</a>, download the blueprint from the <a href="/workflows">library</a>, or save it to My Flows on your device. No login, no subscription. <a href="/pricing">Pricing: free standard, Premium $20</a></p>${adSlotHtml("workflow")}`, indexable, schema, opts);
 }
 
 export function helpPage(opts: SeoOpts = seoOpts()): string {
@@ -546,7 +546,7 @@ export function appPairHub(slug: string, opts: SeoOpts = seoOpts()): string | nu
     : `<p>Browse the <a href="/workflows">workflow library</a> for current ${esc(pair.label)} blueprints.</p>`;
   return shell(`${pair.label} workflows`, `FlowCheck own workflows combining ${pair.label}, each with its own agent blueprint.`, `/apps/${slug}`, `
 <h1>${esc(pair.label)} workflows</h1>
-<p>FlowCheck own workflows that combine ${esc(pair.label)}: one side starts or carries the customer conversation, the other side records, confirms or alerts your team. Every blueprint includes its own agent with decision rules, human approval points, guardrails and an outcome log, so the pair works as one job instead of two disconnected automations. Every tier is free in full with no login, supported by clearly labelled advertising.</p>
+<p>FlowCheck own workflows that combine ${esc(pair.label)}: one side starts or carries the customer conversation, the other side records, confirms or alerts your team. Every blueprint includes its own agent with decision rules, human approval points, guardrails and an outcome log, so the pair works as one job instead of two disconnected automations. Standard tier is free; premium is $20, payment method coming shortly.</p>
 <h2>Example workflows</h2>${exampleList}
 <h2>How the pair works</h2>
 <p>The trigger step decides when the job starts: a booking, a form, a payment, a schedule or a customer message. The ${esc(pair.a)} step handles its part with fields you fill in during setup, then the ${esc(pair.b)} step records or delivers the result so nothing depends on memory. Between them, premium blueprints add a data check, an agent decision step and human approval for sensitive cases, plus a failure alert so a silent error never looks like success. Test the pair end to end with dummy data: happy path, missing field, opt-out, duplicate trigger and a simulated send failure. Read the outcome log after each test; it is the source of truth for what actually happened.</p>
@@ -556,7 +556,7 @@ export function appPairHub(slug: string, opts: SeoOpts = seoOpts()): string | nu
 <p>${esc(FAILURE_BY_KIND[pair.a] ?? "First step failed silently: add an outcome log and a failure alert.")} ${esc(FAILURE_BY_KIND[pair.b] ?? "Second step failed silently: check the outcome log before retrying.")} Retries must check the log first so a customer never receives the same message twice, and credentials stay in your connected accounts, never inside a blueprint file.</p>
 <h2>Questions</h2>
 <p><strong>Do I need both accounts?</strong><br />Yes, live runs connect to your own app accounts in production; sample runs use clearly labelled mock connections. Message and AI usage fees from your providers may apply, and you see those accounts and costs directly.</p>
-<p><strong>Are these free?</strong><br />Yes. Normal, premium and flagship templates, full downloads, all 12 agents, the Setup Assistant and Fix Tools are free with no login, supported by clearly labelled advertising instead of subscriptions.</p>${adSlotHtml("blog")}
+<p><strong>Are these free?</strong><br />20,000 standard workflows are free with no login. Premium and flagship templates and all 12 agents are $20 Premium; payment method coming shortly.</p>${adSlotHtml("blog")}
 <h2>Variations worth trying</h2>
 <p>Once the basic workflow runs cleanly for a week, variations earn their keep. Add a condition step so only high-value or urgent cases alert the team immediately while routine ones batch into a daily summary. Add a wait step with a stop condition so follow-ups only reach people who have not replied. Mirror the outcome into a second log for reporting, or route angry and refund-related replies to a named team member instead of the agent. Change one thing at a time and read the outcome log after each change; if replies or completions drop, revert that single change rather than rebuilding the flow. Premium blueprints already include the data check, agent decision, human approval and failure alert steps these variations build on.</p>
 <h2>Measuring results</h2>

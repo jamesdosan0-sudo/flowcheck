@@ -1,6 +1,6 @@
 # FlowCheck — full product (v0.8.0)
 
-> **For sale / commercial license:** FlowCheck software is available for sale / commercial license. Contact owner Abdul Wali Qureshi through the Support page. 20,000 workflows are free to use for your own workflows and Premium is $20 (payment method coming shortly); sale or commercial licensing is for the software itself and requires a paid written agreement.
+> **For sale / commercial license:** FlowCheck software is available for sale / commercial license. Contact owner Abdul Wali Qureshi through the Support page. The hosted website remains free to use for your own workflows; sale or commercial licensing is for the software itself and requires a paid written agreement.
 
 FlowCheck own product only, **Both integrated**: the blueprint library
 and the hosted automation engine share one account, workspace and
@@ -70,7 +70,7 @@ slot IDs in the environment (see `.env.example`). `/ads.txt` is
 generated only from a real configured publisher ID and returns 404
 until then; no placeholder or third-party publisher ID is ever used
 (see `ads.txt.example`). Ad cookies load only after visitor consent
-(rejecting cookies does not block the free tier), and there are no ads inside the
+(rejecting keeps everything free), and there are no ads inside the
 builder canvas or disguised as downloads. Fair-use rate limits
 protect the free service from abuse; they are not a paywall.
 
@@ -94,8 +94,8 @@ No checkout is available yet; premium payloads stay locked until payment is adde
   `flopFix.tsx` updates list, activation checklist, sample-data test,
   saved workflows.
 - `server/src/actions.ts` own library search, recommendations, agents,
-  Fix Tools, updates list; free payloads are full for
-  anonymous visitors and Premium payloads stay locked until payment is added, rate-limited against abuse only.
+  Fix Tools, updates list; every payload is full and free for
+  anonymous visitors, rate-limited against abuse only.
 - `server/src/ownGenerated.ts` 30,000 generated blueprints with agents.
 - `server/src/ownLibrary.ts` 100 flagship templates and 12 agents.
 - Engine (v0.8.0): `server/src/runner.ts` (queue/steps/retry/approval/
@@ -120,7 +120,7 @@ No checkout is available yet; premium payloads stay locked until payment is adde
   runbook (`production/README.md`). Premium checkout not live yet ($20, payment method coming shortly, no fake checkout); ads.txt
   generated from configured publisher ID only.
 - `standalone/` Bun + SQLite server (local/test only, not production;
-  20,000 free workflows, Premium $20 with payment method coming shortly and no checkout yet, labelled ad slots). See
+  free product, checkout refused, labelled ad slots). See
   `standalone/README.md`.
 - `docs/` QA reports, flop-fix plan, runner notes, `OWNERSHIP.md`
   (Abdul Wali Qureshi, sole owner), `staging-runbook.md` (external
@@ -179,7 +179,7 @@ real domain and AdSense account.
 
 ## License and ownership
 
-Copyright © 2026 Abdul Wali Qureshi. All rights reserved. FlowCheck is proprietary software. Website visitors may use the free tier of the hosted service to make and use their own workflows, but that does not transfer ownership of FlowCheck code, content, design, library or brand. Any company, industry, commercial, hosting, redistribution, resale or white-label use requires a paid written license from Abdul Wali Qureshi first. See `LICENSE` and the general template at `docs/COMMERCIAL-LICENSE-TEMPLATE.md` (template only, not legal advice and not a license by itself). Third-party components remain under their own licenses; see `THIRD_PARTY_NOTICES`.
+Copyright © 2026 Abdul Wali Qureshi. All rights reserved. FlowCheck is proprietary software. Website visitors may use the free hosted service to make and use their own workflows, but that does not transfer ownership of FlowCheck code, content, design, library or brand. Any company, industry, commercial, hosting, redistribution, resale or white-label use requires a paid written license from Abdul Wali Qureshi first. See `LICENSE` and the general template at `docs/COMMERCIAL-LICENSE-TEMPLATE.md` (template only, not legal advice and not a license by itself). Third-party components remain under their own licenses; see `THIRD_PARTY_NOTICES`.
 
 
 If FlowCheck helps you, please star this repository on GitHub. ⭐

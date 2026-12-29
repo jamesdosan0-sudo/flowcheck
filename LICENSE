@@ -49,12 +49,12 @@ right does not include ownership of FlowCheck templates, blueprints,
 software, content or brand, and does not permit republishing the
 FlowCheck library as their own product.
 
-5. Third-party components
+6. Third-party components
 Third-party open-source components remain under their own licenses. See
 THIRD_PARTY_NOTICES. Those licenses apply only to the identified
 third-party components and do not grant rights in FlowCheck.
 
-6. No warranty
+7. No warranty
 THE SOFTWARE AND HOSTED SERVICE ARE PROVIDED "AS IS", WITHOUT WARRANTY
 OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF
 MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -62,7 +62,7 @@ NON-INFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY LAW, ABDUL WALI
 QURESHI IS NOT LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY
 ARISING FROM OR IN CONNECTION WITH THE SOFTWARE OR HOSTED SERVICE.
 
-7. Termination
+8. Termination
 Any permission under this license terminates automatically if you
 breach it. On termination, you must stop the unauthorized use and, if
 requested, delete copies of the Software in your possession or control.

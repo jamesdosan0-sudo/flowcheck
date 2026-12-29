@@ -23,6 +23,10 @@ import { aiAssistForUser } from "./workspace.js";
 
 const flagshipFull = (t: LibraryTemplate) => ({ ...t, stepCount: t.draft.steps.length, agentName: t.agent.name, agentRole: t.agent.role });
 const generatedFull = (g: GeneratedBlueprint) => ({ ...g, agentRole: g.agent.role, agentGoal: g.agent.goal, stepCount: g.draft.steps.length });
+const PREMIUM_PRICE_USD = 20;
+const premiumTeaser = (g: GeneratedBlueprint) => ({ ...generatedFull(g), draft: null, agent: null, checklist: null, locked: true, priceUsd: PREMIUM_PRICE_USD, paymentNotice: "Premium unlock is $20. Payment method coming shortly; no checkout is available yet." });
+const generatedView = (g: GeneratedBlueprint) => g.tier === "premium" ? premiumTeaser(g) : { ...generatedFull(g), locked: false };
+const flagshipTeaser = (t: LibraryTemplate) => ({ ...flagshipFull(t), draft: null, agent: null, locked: true, priceUsd: PREMIUM_PRICE_USD, paymentNotice: "Premium unlock is $20. Payment method coming shortly; no checkout is available yet." });
 
 const STOPWORDS = new Set(["the", "and", "for", "with", "our", "your", "you", "are", "have", "has", "need", "needs", "want", "wants", "when", "then", "that", "this", "from", "into", "every", "all", "not", "but", "get", "gets", "per", "via", "new", "one", "two", "day", "days", "company", "business", "team", "sending", "send", "sends", "using", "use", "help", "please", "really", "just", "also", "one"]);
 const tokenize = (text: string): string[] =>
@@ -55,7 +59,7 @@ export async function dispatch(db: Db, req: Request, action: string, args: Recor
   const ok = true; // free for everyone, signed in or not
   void entitlement;
   const isOwnerAdmin = Boolean(user && config.ownerEmail && user.email === config.ownerEmail);
-  const agentView = (a: Agent) => ({ ...a, locked: false });
+  const agentView = (a: Agent) => ({ ...a, does: [], guardrail: "", locked: true, priceUsd: PREMIUM_PRICE_USD, paymentNotice: "Agents unlock with Premium for $20. Payment method coming shortly; no checkout is available yet." });
   const ip = clientIp(req); // trusted platform IP; never the spoofable first forwarded value
 
   switch (action) {
@@ -66,7 +70,7 @@ export async function dispatch(db: Db, req: Request, action: string, args: Recor
           publisherId: config.ads.configured ? config.ads.publisherId : "",
           requireConsent: config.ads.requireConsent, slots: config.ads.slots } };
     case "flagshipTeasers":
-      return { unlocked: ok, templates: LIBRARY.filter((t) => t.industry !== "Healthcare").slice(0, 6).map((t) => flagshipFull(t)) };
+      return { unlocked: ok, templates: LIBRARY.filter((t) => t.industry !== "Healthcare").slice(0, 6).map((t) => flagshipTeaser(t)) };
     case "ownLibrary": {
       if (!(await rateLimit(db, `library:${ip}`, 600, 3600_000)))
         return { unlocked: ok, locked: false, flagship: [], items: [], total: 0, pages: 1 };
@@ -76,11 +80,11 @@ export async function dispatch(db: Db, req: Request, action: string, args: Recor
       const page = Math.min(100000, Math.max(1, Math.floor(num(args.page) || 1)));
       if (tab === "flagship") {
         const shown = searchLibrary(query, industry);
-        return { unlocked: ok, locked: false, flagship: shown.map(flagshipFull), items: [], total: shown.length, pages: 1 };
+        return { unlocked: ok, locked: false, flagship: shown.map(flagshipTeaser), items: [], total: shown.length, pages: 1 };
       }
       const tier = tab === "all" ? "" : tab === "premium" ? "premium" : "standard";
       const result = searchGenerated(query, industry, page, 24, tier as "" | "premium" | "standard");
-      return { unlocked: ok, locked: false, flagship: [], items: result.items.map((g) => generatedFull(g)), total: result.total, pages: result.pages };
+      return { unlocked: ok, locked: false, flagship: [], items: result.items.map((g) => generatedView(g)), total: result.total, pages: result.pages };
     }
     case "describeRecommend": {
       if (!(await rateLimit(db, `describe:${ip}`, 120, 3600_000)))
@@ -97,9 +101,9 @@ export async function dispatch(db: Db, req: Request, action: string, args: Recor
       const agent = bestScored(AGENTS, (a) => `${a.name} ${a.industry} ${a.problem}`, agentText, 2);
       return {
         unlocked: ok,
-        flagship: flagship ? flagshipFull(flagship) : null,
-        premium: premium ? generatedFull(premium) : null,
-        standard: standard ? generatedFull(standard) : null,
+        flagship: flagship ? flagshipTeaser(flagship) : null,
+        premium: premium ? premiumTeaser(premium) : null,
+        standard: standard ? generatedView(standard) : null,
         agent: agent ? agentView(agent) : null,
       };
     }
@@ -252,12 +256,13 @@ export async function dispatch(db: Db, req: Request, action: string, args: Recor
       if (args.source === "library") {
         const ref = s(args.workflowRef, 120).trim();
         const flagship = LIBRARY.find((x) => x.id === ref);
-        if (flagship) { draft = flagship.draft as LlmDraft; workflowId = flagship.id; }
+        if (flagship) return { ok: false, locked: true, message: "Premium unlock is $20. Payment method coming shortly; no checkout is available yet.", pack: null, mock: null };
         else {
           const m = /^FC-(?:PREM|GEN)-(\d{5})$/.exec(ref);
           const index = m ? Number(m[1]) - 1 : -1;
           if (index >= 0 && index < 30000) {
             const generated = generatedAt(index);
+            if (generated.id === ref && generated.tier === "premium") return { ok: false, locked: true, message: "Premium unlock is $20. Payment method coming shortly; no checkout is available yet.", pack: null, mock: null };
             if (generated.id === ref) { draft = generated.draft as LlmDraft; workflowId = generated.id; }
           }
         }

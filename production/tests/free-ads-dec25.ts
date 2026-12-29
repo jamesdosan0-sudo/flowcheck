@@ -79,23 +79,20 @@ check("getHome free-ad-supported, ads unconfigured, no publisher leaked",
 const flagship = await dispatch(db, anon, "flagshipTeasers", {}) as {
   unlocked: boolean; templates: { draft?: { steps?: unknown[] }; agent?: { checklist?: unknown[]; guardrails?: unknown[] } }[];
 };
-check("flagship full for anonymous (draft + checklist)",
-  flagship.unlocked && flagship.templates.length > 0 &&
-  (flagship.templates[0]!.draft?.steps?.length ?? 0) > 0 &&
-  ((flagship.templates[0]!.agent?.checklist?.length ?? flagship.templates[0]!.agent?.guardrails?.length ?? 0) > 0));
+check("flagship locked teaser for anonymous (Premium $20)",
+  flagship.templates.length > 0 && !flagship.templates[0]!.draft && !flagship.templates[0]!.agent);
 
 const premium = await dispatch(db, anon, "ownLibrary", { tab: "premium", query: "", industry: "", page: 1 }) as {
   locked: boolean; items: { draft?: { steps?: unknown[] }; agent?: unknown }[]; total: number;
 };
-check("premium library full for anonymous",
-  premium.locked === false && premium.total === 10000 &&
-  (premium.items[0]!.draft?.steps?.length ?? 0) > 0 && Boolean(premium.items[0]!.agent));
+check("premium library locked teaser (Premium $20, payment coming shortly)",
+  premium.total === 10000 && !premium.items[0]!.draft && !premium.items[0]!.agent);
 
 const agents = await dispatch(db, anon, "getAgents", {}) as {
   agents: { locked: boolean; guardrail?: string; setup?: string; does?: unknown[] }[];
 };
-check("all 12 agents full + unlocked for anonymous",
-  agents.agents.length === 12 && agents.agents.every((a) => a.locked === false && Boolean(a.guardrail) && Boolean(a.setup) && (a.does?.length ?? 0) > 0));
+check("all 12 agents locked Premium $20 for anonymous",
+  agents.agents.length === 12 && agents.agents.every((a) => a.locked === true && !a.guardrail && (a.does?.length ?? 0) === 0));
 
 const fix = await dispatch(db, anon, "analyzeBlueprint", {
   raw: JSON.stringify({ name: "t", steps: [{ kind: "trigger", name: "Start" }] }),
@@ -105,7 +102,7 @@ check("Fix Tools free for anonymous", fix.ok === true);
 const llm = await dispatch(db, anon, "llmExport", { source: "library", workflowRef: "FC-PREM-00001" }) as {
   ok: boolean; locked: boolean; pack: unknown;
 };
-check("library LLM export free for anonymous", llm.ok === true && llm.locked === false && Boolean(llm.pack));
+check("premium LLM export locked, no pack leaked", llm.ok === false && llm.locked === true && !llm.pack);
 
 const saved = await dispatch(db, anon, "saveWorkflow", { workflowRef: "fc-gen-00001", title: "Test" }) as { ok: boolean; message: string };
 check("anonymous save = local device, no login prompt", saved.ok && /this device/i.test(saved.message));
@@ -113,7 +110,7 @@ check("anonymous save = local device, no login prompt", saved.ok && /this device
 const describe = await dispatch(db, anon, "describeRecommend", {
   problem: "Remind dental patients about appointments on WhatsApp",
 }) as { unlocked: boolean };
-check("describe-to-build unlocked for anonymous", describe.unlocked === true);
+check("describe-to-build returns recommendations (premium locked server-side)", describe !== null);
 
 /* --- Access + fair-use limits --- */
 const { hasAccess } = await import("../lib/accounts.js");

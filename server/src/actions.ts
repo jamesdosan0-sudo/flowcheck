@@ -36,8 +36,8 @@ const isAdmin = (ctx: Ctx) => {
   return v?.isAdmin ?? v?.isOwner ?? false;
 };
 const ownerKey = (ctx: Ctx): string | null => {
-  const v = ctx.viewer as { museId?: string; userId?: number | string; email?: string } | null | undefined;
-  if (v?.museId) return `muse:${v.museId}`;
+  const v = ctx.viewer as { viewerId?: string; userId?: number | string; email?: string } | null | undefined;
+  if (v?.viewerId) return `viewer:${v.viewerId}`;
   if (v?.userId !== undefined) return `user:${v.userId}`;
   if (v?.email) return `email:${v.email}`;
   return null;
@@ -66,11 +66,15 @@ function flagshipFull(t: LibraryTemplate) {
 function generatedFull(g: GeneratedBlueprint) {
   return { ...g, agentRole: g.agent.role, agentGoal: g.agent.goal, stepCount: g.draft.steps.length };
 }
+const PREMIUM_PRICE_USD = 20;
+const premiumTeaser = (g: GeneratedBlueprint) => ({ ...generatedFull(g), draft: null, agent: null, checklist: null, locked: true, priceUsd: PREMIUM_PRICE_USD, paymentNotice: "Premium unlock is $20. Payment method coming shortly; no checkout is available yet." });
+const generatedView = (g: GeneratedBlueprint) => g.tier === "premium" ? premiumTeaser(g) : { ...generatedFull(g), locked: false };
+const flagshipTeaser = (t: LibraryTemplate) => ({ ...flagshipFull(t), draft: null, agent: null, locked: true, priceUsd: PREMIUM_PRICE_USD, paymentNotice: "Premium unlock is $20. Payment method coming shortly; no checkout is available yet." });
 const includedAgentOf = (_ctx: Ctx): string | null => null;
 /* All 12 agents are free in full for every visitor; there is no
    included-agent choice and nothing to unlock. */
 function agentView(_ctx: Ctx, a: Agent) {
-  return { ...a, locked: false };
+  return { ...a, does: [], guardrail: "", locked: true, priceUsd: PREMIUM_PRICE_USD, paymentNotice: "Agents unlock with Premium for $20. Payment method coming shortly; no checkout is available yet." };
 }
 const STOPWORDS = new Set(["the", "and", "for", "with", "our", "your", "you", "are", "have", "has", "need", "needs", "want", "wants", "when", "then", "that", "this", "from", "into", "every", "all", "not", "but", "get", "gets", "per", "via", "new", "one", "two", "day", "days", "company", "business", "team", "sending", "send", "sends", "using", "use", "help", "please", "really", "just", "also", "one"]);
 const tokenize = (text: string): string[] =>
@@ -141,7 +145,7 @@ export const Actions = {
     response: z.object({ unlocked: z.boolean(), templates: z.array(z.any()) }),
     async handler(ctx) {
       const ok = entitled(ctx);
-      return { unlocked: ok, templates: LIBRARY.filter((t) => t.industry !== "Healthcare").slice(0, 6).map((t) => flagshipFull(t)) };
+      return { unlocked: ok, templates: LIBRARY.filter((t) => t.industry !== "Healthcare").slice(0, 6).map((t) => flagshipTeaser(t)) };
     },
   }),
 
@@ -165,13 +169,13 @@ export const Actions = {
         return { unlocked: true, locked: false, flagship: [], items: [], total: 0, pages: 1 };
       if (args.tab === "flagship") {
         const shown = searchLibrary(args.query, args.industry);
-        return { unlocked: ok, locked: false, flagship: shown.map(flagshipFull), items: [], total: shown.length, pages: 1 };
+        return { unlocked: ok, locked: false, flagship: shown.map(flagshipTeaser), items: [], total: shown.length, pages: 1 };
       }
       const tier = args.tab === "all" ? "" : args.tab;
       const result = searchGenerated(args.query, args.industry, args.page, 24, tier as "" | "premium" | "standard");
       return {
         unlocked: ok, locked: false, flagship: [],
-        items: result.items.map((g) => generatedFull(g)),
+        items: result.items.map((g) => generatedView(g)),
         total: result.total, pages: result.pages,
       };
     },
@@ -203,9 +207,9 @@ export const Actions = {
       const agent = bestScored(AGENTS, (a) => `${a.name} ${a.industry} ${a.problem}`, agentText, 2);
       return {
         unlocked: ok,
-        flagship: flagship ? flagshipFull(flagship) : null,
-        premium: premium ? generatedFull(premium) : null,
-        standard: standard ? generatedFull(standard) : null,
+        flagship: flagship ? flagshipTeaser(flagship) : null,
+        premium: premium ? premiumTeaser(premium) : null,
+        standard: standard ? generatedView(standard) : null,
         agent: agent ? agentView(ctx, agent) : null,
       };
     },
@@ -485,12 +489,13 @@ export const Actions = {
       if (args.source === "library") {
         const ref = (args.workflowRef ?? "").trim();
         const flagship = LIBRARY.find((t) => t.id === ref);
-        if (flagship) { draft = flagship.draft as LlmDraft; workflowId = flagship.id; }
+        if (flagship) return { ok: false, locked: true, message: "Premium unlock is $20. Payment method coming shortly; no checkout is available yet.", pack: null, mock: null };
         else {
           const m = /^FC-(?:PREM|GEN)-(\d{5})$/.exec(ref);
           const index = m ? Number(m[1]) - 1 : -1;
           if (index >= 0 && index < 30000) {
             const generated = generatedAt(index);
+            if (generated.id === ref && generated.tier === "premium") return { ok: false, locked: true, message: "Premium unlock is $20. Payment method coming shortly; no checkout is available yet.", pack: null, mock: null };
             if (generated.id === ref) { draft = generated.draft as LlmDraft; workflowId = generated.id; }
           }
         }

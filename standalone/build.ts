@@ -27,7 +27,7 @@ for (const file of readdirSync(buildSrc)) {
   writeFileSync(path, readFileSync(path, "utf8")
     .replace(/import \{ actionFields \}.*\n/g, "")
     .replace("const FIELDS = actionFields<typeof Actions>();",
-      'const FIELDS = { submitEntry: { url: { maxLength: 500 }, title: { maxLength: 200 }, note: { maxLength: 1000 }, useCase: { maxLength: 300 }, pain: { maxLength: 300 }, website: { maxLength: 200 } }, describeRecommend: { problem: { maxLength: 500, minLength: 8 } }, ownLibrary: { query: { maxLength: 120 } }, analyzeBlueprint: { raw: { maxLength: 2000000 } }, aiAssist: { problem: { maxLength: 2000 } } };'));
+      'const FIELDS = { submitEntry: { url: { maxLength: 500 }, title: { maxLength: 200 }, note: { maxLength: 1000 }, useCase: { maxLength: 300 }, pain: { maxLength: 300 }, website: { maxLength: 200 } }, describeRecommend: { problem: { maxLength: 500, minLength: 8 } }, ownLibrary: { query: { maxLength: 120 } }, analyzeBlueprint: { raw: { maxLength: 2000000 } }, aiAssist: { problem: { maxLength: 2000 } }, llmCreatePrompt: { problem: { maxLength: 2000 } }, llmExport: { definition: { maxLength: 2000000 } }, llmValidate: { raw: { maxLength: 2000000 } } };'));
 }
 const clientResult = await Bun.build({
   entrypoints: [join(buildSrc, "main.tsx")],

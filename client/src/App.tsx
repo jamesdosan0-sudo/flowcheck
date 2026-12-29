@@ -65,7 +65,7 @@ export function App() {
   const [moreOpen, setMoreOpen] = useState(false);
   const [builderKey, setBuilderKey] = useState(0);
   const home = useQuery({ queryKey: ["home"], queryFn: () => api.getHome({}) });
-  const unlocked = true; // free for everyone: no login, no paywall
+  const unlocked = false; // Premium locked until $20 payment method is added shortly; standard workflows free
   const go = (v: View) => {
     setMoreOpen(false);
     setView(v);
@@ -79,7 +79,8 @@ export function App() {
     return () => { window.removeEventListener("popstate", onNav); window.removeEventListener("hashchange", onNav); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const openTemplate = (t: LibraryTemplate) => {
+  const openTemplate = (t: LibraryTemplate) => { if (!t.draft) { go("pricing"); return; } openTemplateInner(t); };
+  const openTemplateInner = (t: LibraryTemplate) => {
     if (!t.draft) return;
     setBuilderDraft(structuredClone(t.draft));
     setBuilderKey((k) => k + 1);
@@ -146,7 +147,7 @@ export function App() {
                 <button type="button" onClick={() => go("llm")} className="min-h-12 w-full rounded-xl border border-[var(--accent)] bg-[var(--surface)] px-5 py-3.5 font-semibold text-[var(--accent)] sm:w-auto">Use with any LLM — free models create too</button>
               </div>
               <p className="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm leading-relaxed">
-                <strong>Free for everyone, no login, no subscription:</strong> all 30,100 workflows
+                <strong>20,000 standard workflows free, no login:</strong> all 30,100 workflows
                 (20,000 normal, 10,000 premium, 100 flagship), all 12 AI agents, the builder, Fix Tools,
                 downloads and LLM exports. Save flows on this device and export them any time.
                 FlowCheck is supported by clearly labelled advertising, never inside the builder.
@@ -294,7 +295,7 @@ function Home({ unlocked, go, openTemplate, openDraft }: { unlocked: boolean; go
       <CostEstimator />
       <OutcomeCalculator />
       <h2 className="mt-14 text-2xl font-extrabold tracking-tight">Start from an original template</h2>
-      <p className="mt-2 max-w-2xl text-[var(--dim)]">Written by FlowCheck for real small-business jobs. Every flagship template is free in full, no login needed.</p>
+      <p className="mt-2 max-w-2xl text-[var(--dim)]">Written by FlowCheck for real small-business jobs. Flagship templates are Premium $20; payment method coming shortly.</p>
       {flagship.isPending ? <p role="status" className="mt-6 text-sm text-[var(--dim)]">Loading flagship templates…</p>
       : flagship.isError ? (
         <p role="status" className="mt-6 text-sm">Flagship templates did not load. <button type="button" onClick={() => void flagship.refetch()} className="inline-flex min-h-12 items-center px-2 font-semibold text-[var(--accent)] underline">Try again</button></p>
@@ -381,7 +382,7 @@ function DescribeToBuild({ openTemplate, openDraft, go }: {
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--dim)]">
         Plain English, no technical words needed. Your draft is built from your description, with
         the trigger, recipient, channel and message you asked for. Library matches beside it are
-        separate recommendations, all free in full with downloads, Setup Assistant and Fix Tools.
+        separate recommendations. Standard workflows are free in full; premium and agents are $20 Premium, payment method coming shortly.
         Test with sample data in the Runner; live sending needs
         your accounts connected in production.
       </p>
@@ -472,14 +473,14 @@ function DescribeToBuild({ openTemplate, openDraft, go }: {
                 <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">Flagship hand-designed template</p>
                 <h3 className="mt-1 font-extrabold">{flagship.label}</h3>
                 <p className="mt-1 text-sm text-[var(--dim)]">{flagship.plain}</p>
-                <button type="button" onClick={() => openTemplate(flagship)} className="mt-3 min-h-12 w-full rounded-xl border border-[var(--border)] px-4 py-3 text-sm font-semibold sm:w-auto">Use this flagship template free</button>
+                <button type="button" onClick={() => openTemplate(flagship)} className="mt-3 min-h-12 w-full rounded-xl border border-[var(--border)] px-4 py-3 text-sm font-semibold sm:w-auto">Flagship is Premium $20, payment coming shortly</button>
               </div>
             )}
             {agent && (
               <div className="rounded-2xl border border-[var(--border)] p-5">
                 <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">Matching AI agent</p>
                 <h3 className="mt-1 font-extrabold">{agent.name}</h3>
-                <p className="mt-1 text-sm text-[var(--dim)]">{agent.problem} All 12 agents are free in full, with Setup Assistant and Fix Tools, no login needed.</p>
+                <p className="mt-1 text-sm text-[var(--dim)]">{agent.problem} All 12 agents are Premium ($20); payment method coming shortly.</p>
                 <button type="button" onClick={() => go("agents")} className="mt-3 min-h-12 w-full rounded-xl border border-[var(--border)] px-4 py-3 text-sm font-semibold sm:w-auto">See this agent</button>
               </div>
             )}
@@ -541,6 +542,7 @@ function TemplateCard({ t, openTemplate }: { t: LibraryTemplate; openTemplate: (
           )}
         </>
       )}
+      {t.locked && <p className="mt-3 rounded-xl bg-[var(--surface2)] p-3 text-sm font-semibold">🔒 Premium $20. Payment method coming shortly; no checkout yet.</p>}
       <p className="mt-1 text-sm"><a href={`/workflows/${t.id}`} className="inline-flex min-h-12 items-center font-semibold text-[var(--accent)] underline underline-offset-2">Workflow page</a></p>
       {
       <div className="mt-4 grid grid-cols-2 gap-2">
@@ -614,6 +616,7 @@ function GeneratedCard({ g, openDraft }: { g: GeneratedBlueprint; openDraft: (d:
       <div className="mt-3"><UseWithAnyLlmPanel title={g.title}
         loadPack={async (provider, baseUrl, test) => await api.llmExport({ source: "library", workflowRef: g.id, provider, baseUrl: baseUrl || undefined, test }) as LlmPackResult} /></div>
       <div className="mt-3 flex flex-wrap gap-2"><SaveButton workflowRef={g.id} title={g.title} /></div>
+      {g.locked && <p className="mt-3 rounded-xl bg-[var(--surface2)] p-3 text-sm font-semibold">🔒 Premium $20. Payment method coming shortly; no checkout yet.</p>}
       <p className="mt-1 text-sm"><a href={`/workflows/${g.id.toLowerCase()}`} className="inline-flex min-h-12 items-center font-semibold text-[var(--accent)] underline underline-offset-2">Workflow page</a></p>
       {note && <p role="status" className="mt-2 text-sm font-medium">{note}</p>}
     </article>
@@ -654,7 +657,7 @@ function Library({ openTemplate, openDraft }: { unlocked?: boolean; goPricing?: 
       <p className="mt-2 max-w-3xl leading-relaxed text-[var(--dim)]">
         {(GENERATED_COUNT + FLAGSHIP_COUNT).toLocaleString()} own workflows: {STANDARD_GENERATED_COUNT.toLocaleString()} normal,{" "}
         {PREMIUM_GENERATED_COUNT.toLocaleString()} premium and {FLAGSHIP_COUNT} flagship, each with its own agent blueprint.
-        Everything is free in full: flagship, premium and normal, with downloads and agent blueprints. No login.
+        20,000 standard workflows are free in full with downloads. 10,000 premium workflows, 100 flagship templates and all 12 AI agents are locked in Premium for $20. Payment method coming shortly; no checkout is available yet.
       </p>
       <details className="mt-2 max-w-3xl">
         <summary className="flex min-h-12 cursor-pointer items-center font-semibold text-[var(--accent)]">Counts, tiers and what “generated” means</summary>
@@ -665,7 +668,7 @@ function Library({ openTemplate, openDraft }: { unlocked?: boolean; goPricing?: 
           Generated means built by our generation system and structure checked, not hand-made and not runtime tested.
           Every one of the {GENERATED_COUNT.toLocaleString()} includes its own agent blueprint with prompt, tools, memory,
           decision rules, approval points, guardrails, escalation, setup steps and a demo conversation.
-          All of it is free for everyone: 10,000 premium, 100 flagship, 20,000 normal, full downloads, all agents, Setup Assistant and Fix Tools. The site is supported by clearly labelled ads outside the builder.
+          20,000 standard workflows are free in full. Premium ($20) will unlock 10,000 premium workflows, 100 flagship templates and all 12 AI agents when the payment method is added shortly. Setup Assistant and Fix Tools remain free. The site is also supported by clearly labelled ads outside the builder.
         </p>
       </details>
       <SavedSection go={() => undefined} />
@@ -770,11 +773,10 @@ function AgentStore() {
   const closeAgent = () => { setSelected(null); window.history.pushState(null, "", "#/agents"); };
   return (
     <section className="pb-16 pt-6 sm:pt-10">
-      <h2 className="text-[28px] font-extrabold leading-tight tracking-tight sm:text-3xl">12 original AI agents, free</h2>
+      <h2 className="text-[28px] font-extrabold leading-tight tracking-tight sm:text-3xl">12 original AI agents, Premium $20</h2>
       <p className="mt-2 max-w-2xl leading-relaxed text-[var(--dim)]">
         Designed and written by FlowCheck for one job each, with guardrails that send sensitive
-        cases to a human. All 12 are free in full, with the step-by-step Setup Assistant.
-        No login, no subscription, nothing to unlock.
+        cases to a human. All 12 agents are part of Premium for $20, with the step-by-step Setup Assistant. Payment method coming shortly; no checkout is available yet, so agent blueprints are locked for now.
       </p>
       <p className="mt-3 max-w-3xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm leading-relaxed">
         <strong>Honest label:</strong> these are agent setup blueprints, not hosted running agents and not a hosted AI receptionist or phone service.
@@ -793,7 +795,7 @@ function AgentStore() {
             <p className="mt-3 font-mono text-xs text-[var(--dim)]">{a.channels} · {a.setup}</p>
             <div className="mt-4 grid gap-2">
               <button type="button" onClick={() => openAgent(a)} className="min-h-12 w-full rounded-xl bg-[var(--teal)] px-4 py-3 text-sm font-semibold text-[var(--on-teal)]">
-                See what it does, free
+                Preview agent, Premium $20
               </button>
             </div>
           </article>
@@ -947,7 +949,7 @@ function FixTools({ goPricing }: { unlocked?: boolean; goPricing: () => void }) 
               <li>Reconnect before expiry, not after a failed run.</li>
               <li>Send yourself a weekly test message so a dead connection is noticed by you first.</li>
             </ol>
-            <button type="button" onClick={goPricing} className="mt-5 min-h-12 w-full rounded-xl border border-[var(--border)] px-4 py-3 font-semibold sm:w-auto">Why is FlowCheck free?</button>
+            <button type="button" onClick={goPricing} className="mt-5 min-h-12 w-full rounded-xl border border-[var(--border)] px-4 py-3 font-semibold sm:w-auto">Pricing: free standard, Premium $20</button>
           </div>
         </div>
       </div>
@@ -957,8 +959,8 @@ function FixTools({ goPricing }: { unlocked?: boolean; goPricing: () => void }) 
 
 function FreePage({ go }: { go: (v: View) => void }) {
   const included = [
-    ["All 30,100 workflows", "20,000 normal, 10,000 premium and 100 flagship hand-designed templates, each with its own agent blueprint, full downloads included."],
-    ["All 12 AI agents", "Every agent blueprint in full, with guardrails, demo and the step-by-step Setup Assistant."],
+    ["20,000 standard workflows free", "Free in full with downloads. Premium $20 will unlock 10,000 premium workflows and 100 flagship templates; payment method coming shortly."],
+    ["12 AI agents in Premium", "All 12 agent blueprints are locked in Premium for $20. Payment method coming shortly; no checkout is available yet."],
     ["Builder, Easy and Advanced", "Describe the job in plain words or build step by step on your phone. Drafts autosave in this browser."],
     ["Fix Tools", "Blueprint checker, secret cleaner, silent-failure check and plain-English error decoder."],
     ["Use with any LLM", "MCP, OpenAI, Anthropic, Gemini, REST/OpenAPI and prompt-pack exports for any workflow, plus free-model creation and paste-from-any-LLM import."],
@@ -966,24 +968,20 @@ function FreePage({ go }: { go: (v: View) => void }) {
   ];
   return (
     <section className="pb-16 pt-6 sm:pt-10">
-      <h2 className="text-[28px] font-extrabold leading-tight tracking-tight sm:text-3xl">Free for everyone. No login. No subscription.</h2>
+      <h2 className="text-[28px] font-extrabold leading-tight tracking-tight sm:text-3xl">20,000 workflows free. Premium $20 coming shortly.</h2>
       <p className="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 leading-relaxed"><strong>FlowCheck software is available for sale / commercial license.</strong> Contact owner Abdul Wali Qureshi through <button type="button" onClick={() => go("support")} className="font-semibold underline underline-offset-2">Support</button>. The hosted website remains free to use for your own workflows.</p>
       <p className="mt-3 max-w-3xl leading-relaxed text-[var(--dim)]">
-        FlowCheck used to be planned as a paid product. That plan is gone. People can come,
-        make workflows for free, download them and use every agent and tool without creating
-        an account. The website is monetized with clearly labelled advertising instead of
-        subscriptions: ads never appear inside the builder, never disguise themselves as
-        download buttons, and ad cookies load only with your consent.
+        People can come and use 20,000 standard workflows free, build and download their own workflows without creating an account. Premium is $20 and will unlock 10,000 premium workflows, 100 flagship templates and all 12 AI agents. Payment method will be added shortly; there is no checkout yet and no payment can be taken today. Clearly labelled advertising also supports the free website: ads never appear inside the builder, never disguise themselves as download buttons, and ad cookies load only with your consent.
       </p>
       <div className="mt-6 grid gap-2.5 sm:flex sm:flex-wrap">
         <button type="button" onClick={() => go("builder")} className="min-h-12 rounded-xl bg-[var(--teal)] px-5 py-3.5 font-semibold text-[var(--on-teal)]">Create your workflow free</button>
         <button type="button" onClick={() => go("library")} className="min-h-12 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-3.5 font-semibold">Browse all 30,100 workflows</button>
-        <button type="button" onClick={() => go("agents")} className="min-h-12 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-3.5 font-semibold">See the 12 free agents</button>
+        <button type="button" onClick={() => go("agents")} className="min-h-12 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-3.5 font-semibold">See the 12 Premium agents</button>
       </div>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {included.map(([title, text]) => (
           <div key={title} className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--teal)]">Free · $0</p>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--teal)]">Free standard / Premium $20</p>
             <h3 className="mt-1.5 text-lg font-extrabold">{title}</h3>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--dim)]">{text}</p>
           </div>
@@ -996,8 +994,8 @@ function FreePage({ go }: { go: (v: View) => void }) {
           <li><strong className="text-[var(--text)]">Labelled:</strong> every ad slot says “Advertisement”. Nothing paid is disguised as a workflow, download or recommendation.</li>
           <li><strong className="text-[var(--text)]">Consent first:</strong> when real ads are connected, Google AdSense cookies load only after you accept. Rejecting keeps everything free and loads no ad script. Change your choice any time with “Ad choices” in the footer.</li>
           <li><strong className="text-[var(--text)]">Not in the builder:</strong> no ads on the builder canvas, in downloads, or between you and a button you meant to tap.</li>
-          <li><strong className="text-[var(--text)]">Your costs:</strong> FlowCheck is $0. Message or AI usage from accounts you connect (WhatsApp, email, your own LLM key) is billed by those providers, and you see those accounts directly.</li>
-          <li><strong className="text-[var(--text)]">Fair use:</strong> rate limits protect the free service from abuse and scraping. They are not a paywall and there is nothing to upgrade to.</li>
+          <li><strong className="text-[var(--text)]">Your costs:</strong> Standard workflows are $0; Premium is $20 when payment is added shortly. Message or AI usage from accounts you connect (WhatsApp, email, your own LLM key) is billed by those providers, and you see those accounts directly.</li>
+          <li><strong className="text-[var(--text)]">Fair use:</strong> rate limits protect the free service from abuse and scraping. Premium content is locked until the $20 payment method is added shortly.</li>
         </ul>
       </div>
       <DoesDoesNot />
@@ -1011,8 +1009,8 @@ function FreePage({ go }: { go: (v: View) => void }) {
 function LegalPage({ kind, goPricing, goHelp, supportEmail }: { kind: "terms" | "privacy" | "refund" | "acceptable-use" | "support"; goPricing: () => void; goHelp: () => void; supportEmail: string }) {
   const pages: Record<string, { title: string; lines: string[] }> = {
     terms: { title: "Terms of service", lines: [
-      "FlowCheck is free for everyone, with no login and no subscription. It provides the original blueprint library and a hosted automation engine design in one product (My Flows), plus agent blueprints, a builder, Fix Tools and a Setup Assistant. Mock connections are labelled pretend; live sending requires your own app accounts connected. Human approval is required before customer messages, and opt-outs and quiet hours are honoured.",
-      "All 30,100 workflows (20,000 normal, 10,000 premium, 100 flagship), all 12 AI agents, downloads, Fix Tools, the Setup Assistant and LLM exports are free. The site is supported by clearly labelled advertising. Fair-use rate limits protect the free service from abuse; there is no paid tier to upgrade to.",
+      "FlowCheck has 20,000 standard workflows free with no login. Premium workflows and agents are $20, with payment method coming shortly. It provides the original blueprint library and a hosted automation engine design in one product (My Flows), plus agent blueprints, a builder, Fix Tools and a Setup Assistant. Mock connections are labelled pretend; live sending requires your own app accounts connected. Human approval is required before customer messages, and opt-outs and quiet hours are honoured.",
+      "20,000 standard workflows are free with downloads, Fix Tools, the Setup Assistant and LLM exports for free workflows. Premium is $20 and will unlock 10,000 premium workflows, 100 flagship templates and all 12 AI agents. Payment method coming shortly; no checkout is available yet and no payment can be taken on this site today. The site is also supported by clearly labelled advertising.",
       "Saved workflows live in your browser unless you export them. Clearing browser data removes them, so export anything important. Message or AI usage from accounts you connect is billed by those providers.",
       "Keep credentials and API keys out of blueprint files. Get consent before messaging customers and follow the acceptable use policy.",
       "Ownership and paid license: FlowCheck code, content, design, workflow library and brand belong to Abdul Wali Qureshi. All rights reserved. Using this free hosted website lets you make and use your own workflows; it does not give you ownership of FlowCheck. Any company, industry, commercial, hosting, redistribution, resale or white-label use of the FlowCheck software requires a paid written license from Abdul Wali Qureshi first.",
@@ -1024,7 +1022,7 @@ function LegalPage({ kind, goPricing, goHelp, supportEmail }: { kind: "terms" | 
       "Blueprints you check with Fix Tools are sent to the server to return findings and are not stored as account content; the secret scanner runs in your browser. Do not paste real secrets anywhere.",
     ] },
     refund: { title: "No payments", lines: [
-      "FlowCheck charges nothing: no subscription, no checkout, no card details, no paywall. There is nothing to buy and therefore nothing to refund or cancel.",
+      "Premium is $20, but the payment method will be added shortly. No checkout is available yet, no card details are taken, and no payment can be made today, so there is nothing to refund or cancel yet.",
       "The site is supported by clearly labelled advertising. The only costs you may ever see are from providers you connect yourself, such as WhatsApp, email or your own LLM API key, billed by them directly.",
       "If any page ever asks you to pay for FlowCheck access, it is not us. Tell us through Support so we can warn others.",
     ] },

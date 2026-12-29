@@ -15,7 +15,7 @@ cpSync(join(root, "client", "src"), buildSrc, { recursive: true });
    preview runtime (fresh-zip build proved it). Strip it from EVERY
    client file and substitute the same server limits as static props,
    so a clean Vercel install builds without the preview SDK. */
-const STATIC_FIELDS = 'const FIELDS = { submitEntry: { url: { maxLength: 500 }, title: { maxLength: 200 }, note: { maxLength: 1000 }, useCase: { maxLength: 300 }, pain: { maxLength: 300 }, website: { maxLength: 200 } }, describeRecommend: { problem: { maxLength: 500, minLength: 8 } }, ownLibrary: { query: { maxLength: 120 } }, analyzeBlueprint: { raw: { maxLength: 2000000 } }, aiAssist: { problem: { maxLength: 2000 } } };';
+const STATIC_FIELDS = 'const FIELDS = { submitEntry: { url: { maxLength: 500 }, title: { maxLength: 200 }, note: { maxLength: 1000 }, useCase: { maxLength: 300 }, pain: { maxLength: 300 }, website: { maxLength: 200 } }, describeRecommend: { problem: { maxLength: 500, minLength: 8 } }, ownLibrary: { query: { maxLength: 120 } }, analyzeBlueprint: { raw: { maxLength: 2000000 } }, aiAssist: { problem: { maxLength: 2000 } }, llmCreatePrompt: { problem: { maxLength: 2000 } }, llmExport: { definition: { maxLength: 2000000 } }, llmValidate: { raw: { maxLength: 2000000 } } };';
 for (const name of readdirSync(buildSrc)) {
   if (!/\.(tsx?|jsx?)$/.test(name)) continue;
   const file = join(buildSrc, name);

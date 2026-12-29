@@ -26,7 +26,7 @@ export type AgentProfile = {
 export type LibraryTemplate = {
   id: string; label: string; industry: string; plain: string; minutes: number;
   stepCount: number; agentName: string; agentRole: string;
-  draft: BuilderDraft | null; agent: AgentProfile | null;
+  draft: BuilderDraft | null; agent: AgentProfile | null; locked?: boolean; priceUsd?: number; paymentNotice?: string;
 };
 
 export type GeneratedBlueprint = {
@@ -35,12 +35,12 @@ export type GeneratedBlueprint = {
   problem: string; plain: string; auditBadge: string; security: string;
   setupMinutes: number; costNote: string;
   agentName: string; agentRole: string; agentGoal: string; stepCount: number;
-  draft: BuilderDraft | null; agent: AgentProfile | null; checklist: string[] | null;
+  draft: BuilderDraft | null; agent: AgentProfile | null; checklist: string[] | null; locked?: boolean; priceUsd?: number; paymentNotice?: string;
 };
 
 export type Agent = {
   id: string; name: string; industry: string; problem: string; does: string[];
-  channels: string; setup: string; guardrail: string; locked?: boolean;
+  channels: string; setup: string; guardrail: string; locked?: boolean; priceUsd?: number; paymentNotice?: string;
 };
 
 export type Finding = { level: "error" | "warn" | "ok"; text: string; fix?: string };
